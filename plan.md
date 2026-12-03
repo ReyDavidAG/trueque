@@ -80,7 +80,7 @@ Cierre: `release/0.3.0` → `main` (tag) → Vercel, con las pruebas otra vez en
 
 ### Decisiones tomadas
 
-1. **Valor del cacao:** 1 cacao = $5 MXN, configurable. Una chispa implementada (150 cacaos) equivale a $750 en especie.
+1. **Valor del cacao:** 1 cacao = $5 MXN, configurable. Una idea implementada (150 cacaos) equivale a $750 en especie.
 2. **Quién paga:** la empresa que ofrece el producto, con su costo real.
 3. **Presupuesto:** anual por empresa, en pesos; cada canje descuenta el costo del producto.
 
