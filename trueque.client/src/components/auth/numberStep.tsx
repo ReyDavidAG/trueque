@@ -1,11 +1,13 @@
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
+import { DemoUsers } from '@/components/auth/demoUsers'
 import { Icon } from '@/components/ui/icon'
 import {
 	type EmployeeNumberForm,
 	employeeNumberSchema,
 } from '@/schemas/auth/sign_in/employeeNumber.schema.ts'
+import { LOCAL_DATA } from '@/services/api/unitOfServices'
 import { cn } from '@/utils/cn'
 
 const MIN = 5
@@ -88,11 +90,21 @@ export function NumberStep({ defaultValue, serverError, onSubmit }: Props) {
 			</button>
 			<p className='signin__demo'>
 				<Icon name='info' />
-				<span>
-					Versión de demostración: entras sólo con tu número, el mismo de
-					Chispa.
-				</span>
+				{LOCAL_DATA ? (
+					<span>
+						Modo local: entra con cualquier número. 10002 es encargado de
+						tienda, 10003 es RH y 10004 autoriza regalos. Los datos son de
+						ejemplo y se quedan en este navegador.
+					</span>
+				) : (
+					<span>
+						Versión de demostración: entras sólo con tu número de empleado.
+					</span>
+				)}
 			</p>
+			{LOCAL_DATA && (
+				<DemoUsers disabled={isSubmitting} onPick={n => void onSubmit(n)} />
+			)}
 		</form>
 	)
 }

@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 
 import { Icon } from '@/components/ui/icon'
 import { ROUTES } from '@/constants/routes'
-import { CHISPA_URL } from '@/constants/stall'
 import type { ExplainerState } from '@/hooks/market/useExplainer'
 import type { ExplainerSlide } from '@/hooks/market/useExplainerSlides'
 import { cn } from '@/utils/cn'
@@ -107,15 +106,6 @@ export function ExplainerTour({ slides, tour }: ExplainerTourProps) {
 					</button>
 				</div>
 				<div className='explainer__links'>
-					<a
-						className='btn btn--grana btn--sm'
-						href={CHISPA_URL}
-						target='_blank'
-						rel='noopener'>
-						<Icon name='spark' />
-						Proponer una chispa
-						<Icon name='arrowRight' />
-					</a>
 					<Link className='btn btn--ghost btn--sm' to={ROUTES.earn}>
 						Cómo gano más
 					</Link>

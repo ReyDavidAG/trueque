@@ -6,8 +6,6 @@
 	}
 	.signin__story,
 	.signin__scene {
-		background: var(--color-estraza);
-		background-image: var(--tex-grain);
 		border-right: 1px solid var(--color-rule);
 	}
 	.signin__story {

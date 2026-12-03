@@ -74,9 +74,6 @@ export default function SettingsPage() {
 					companies={companies.data}
 				/>
 			</div>
-			<DemoNote>
-				Ajustes de la demostración: aplican a todos los que la usan.
-			</DemoNote>
 		</div>
 	)
 }

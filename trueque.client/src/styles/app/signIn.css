@@ -31,11 +31,15 @@
 }
 
 .signin {
-	height: 100svh;
-	overflow: hidden;
+	min-height: 100svh;
+	background: var(--color-estraza);
+	overflow-x: clip;
 	display: grid;
 	grid-template-areas: 'story' 'scene' 'panel';
-	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-rows: auto minmax(120px, 1fr) auto;
+}
+.signin__scene {
+	overflow: clip;
 }
 .signin__story {
 	grid-area: story;
@@ -291,11 +295,107 @@
 	align-items: center;
 	gap: var(--space-xs);
 }
-.signin__brand .squish-egg {
-	width: 50px;
-	height: 56px;
+.signin__brand .squish-shop {
+	width: 54px;
+	height: 54px;
 }
-.signin__brand .squish-egg svg {
-	width: 46px;
+.signin__brand .squish-shop svg {
+	width: 52px;
 	height: 52px;
+}
+.demo-users {
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-sm);
+	background: var(--color-estraza);
+}
+.demo-users > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	min-height: 48px;
+	padding: var(--space-xs) var(--space-sm);
+	list-style: none;
+	font-weight: 800;
+	font-size: var(--text-sm);
+	cursor: var(--cur-pointer);
+}
+.demo-users > summary::-webkit-details-marker {
+	display: none;
+}
+.demo-users > summary > span {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	line-height: 1.25;
+}
+.demo-users > summary small {
+	font-weight: 600;
+	font-size: var(--text-xs);
+	color: var(--color-muted);
+}
+.demo-users > summary .icon {
+	width: 18px;
+	height: 18px;
+	flex: none;
+	color: var(--color-muted);
+}
+.demo-users__chev {
+	transition: transform var(--dur-base) var(--ease-out);
+}
+.demo-users[open] .demo-users__chev {
+	transform: rotate(180deg);
+}
+.demo-users__list {
+	display: grid;
+	gap: 2px;
+	max-height: min(420px, 55svh);
+	margin: 0;
+	padding: 0 var(--space-sm) var(--space-sm);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+.demo-users__company {
+	display: grid;
+	gap: 6px;
+	padding: var(--space-xs) 0;
+	border-top: 1px solid var(--color-rule);
+}
+.demo-users__name {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+	min-width: 0;
+	font-weight: 800;
+	font-size: var(--text-sm);
+}
+.demo-users__name .coin {
+	width: 24px;
+	height: 24px;
+}
+.demo-users__people {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.demo-users__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 var(--space-sm);
+	border: 1.5px solid var(--color-rule-strong);
+	border-radius: var(--radius-pill);
+	background: var(--color-amate);
+	font-weight: 700;
+	font-size: var(--text-sm);
+	color: var(--color-ink);
+	cursor: var(--cur-pointer);
+}
+.demo-users__btn .num {
+	font-size: var(--text-xs);
+	color: var(--color-muted);
+}
+.demo-users__btn:hover:not(:disabled) {
+	border-color: var(--color-tinta);
+	background: var(--color-amate-2);
 }

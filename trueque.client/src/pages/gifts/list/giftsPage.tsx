@@ -3,12 +3,13 @@ import { Link } from 'react-router'
 import { FundCard } from '@/components/gifts/fundCard'
 import { GiftCard } from '@/components/gifts/giftCard'
 import { Icon } from '@/components/ui/icon'
-import { DemoNote, EmptyState, ErrorState } from '@/components/ui/stateViews'
+import { EmptyState, ErrorState } from '@/components/ui/stateViews'
 import { GRANT_STATUS, GRANT_STATUS_ORDER } from '@/constants/grants'
 import { ROUTES } from '@/constants/routes'
 import { useRequiredSession } from '@/hooks/auth/useSession'
 import { useGrantFund, useGrants } from '@/hooks/grants/useGrants'
 import LoadingPage from '@/pages/core/loading/loadingPage'
+import { coinWord } from '@/utils/coin'
 
 export default function GiftsPage() {
 	const session = useRequiredSession()
@@ -74,7 +75,6 @@ export default function GiftsPage() {
 					}
 				/>
 			)}
-			<DemoNote>Regalos, fondos y montos de prueba.</DemoNote>
 		</div>
 	)
 }
