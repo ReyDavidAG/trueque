@@ -179,3 +179,23 @@
 	--color-tinta: oklch(39% 0.14 258);
 	--color-anil: oklch(42% 0.12 262);
 }
+
+:root[data-palette='dark']
+	:is(
+		.confirm__math .is-minus b,
+		.receipt__brand,
+		.budget__total b,
+		.signin h1.display
+	) {
+	color: var(--color-tinta-text);
+}
+:root[data-palette='dark'] .skip-link {
+	background: var(--color-tinta-3);
+	color: var(--color-on-dark);
+}
+:root[data-palette='neutral'] .receipt__lots summary {
+	color: var(--color-anil-ink);
+}
+:root[data-palette='dark'] .signin__scene {
+	background-color: oklch(22.5% 0.028 258);
+}

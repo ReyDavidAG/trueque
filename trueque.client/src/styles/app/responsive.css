@@ -40,12 +40,43 @@
 		background: var(--color-amate-2);
 		box-shadow: inset 0 -3px 0 var(--color-grana);
 	}
-	.earn-split {
-		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-		align-items: start;
-	}
+}
+
+@media (min-width: 900px) {
 	.market-head {
 		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 		align-items: end;
+	}
+}
+
+@media (min-width: 1200px) and (max-width: 1365px) {
+	.topnav {
+		margin-left: var(--space-sm);
+	}
+	.topnav__link {
+		padding: 8px 10px;
+	}
+	.role-chip__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	.purse-chip__unit,
+	.version-tag {
+		display: none;
+	}
+}
+@media (min-width: 900px) and (max-width: 1019px) {
+	.booth .field-inline {
+		flex-wrap: wrap;
+	}
+	.booth .field-inline .input {
+		flex-basis: 100%;
+	}
+	.booth .field-inline .btn {
+		flex: 1 1 100%;
 	}
 }

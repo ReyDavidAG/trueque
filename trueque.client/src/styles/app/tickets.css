@@ -76,13 +76,13 @@
 			transparent var(--stub)
 		),
 		var(--color-estraza);
-	transform: translateZ(6px);
+	transform: translateZ(1px);
 }
 .ticket3d__edge {
 	position: relative;
 	border-radius: var(--radius-md);
 	background: var(--color-cacao-2);
-	transform: translateZ(-2px);
+	transform: translateZ(-1px);
 }
 .ticket3d__stub {
 	display: grid;
@@ -132,7 +132,7 @@
 			transparent var(--stub)
 		),
 		var(--color-estraza);
-	transform: rotateY(180deg) translateZ(6px);
+	transform: rotateY(180deg) translateZ(1px);
 }
 .ticket3d__back .ticket3d__stub {
 	border-left: 0;

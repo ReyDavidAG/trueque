@@ -162,7 +162,6 @@
 	color: var(--color-anil);
 }
 
-.demo-note,
 .hint {
 	display: flex;
 	align-items: center;
@@ -173,7 +172,6 @@
 	color: var(--color-muted);
 	text-align: center;
 }
-.demo-note .icon,
 .hint .icon {
 	width: 16px;
 	height: 16px;

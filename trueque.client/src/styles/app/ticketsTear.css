@@ -140,9 +140,6 @@
 .ticket3d.is-soon .ticket {
 	border-left-color: var(--color-achiote);
 }
-.ticket3d.is-soon .ticket3d__edge {
-	background: var(--color-achiote);
-}
 .ticket3d.is-soon:not(.is-flipped) .ticket3d__card {
 	animation: ticket-warn 4.2s var(--ease-in-out) 1.2s infinite;
 }
@@ -213,13 +210,13 @@
 		transform: rotateX(var(--rx)) rotateY(var(--ry));
 	}
 	82% {
-		transform: rotateY(-7deg) rotateZ(-1deg);
+		transform: translateX(-2px) rotate(-1.2deg);
 	}
 	87% {
-		transform: rotateY(6deg) rotateZ(1deg);
+		transform: translateX(2px) rotate(1.2deg);
 	}
 	92% {
-		transform: rotateY(-3deg);
+		transform: translateX(-1px) rotate(-0.5deg);
 	}
 }
 @keyframes warn-glow {
