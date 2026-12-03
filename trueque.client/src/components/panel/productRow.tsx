@@ -4,16 +4,20 @@ import { Coin } from '@/components/ui/art'
 import { Cover } from '@/components/ui/cover'
 import { Icon } from '@/components/ui/icon'
 import { PRODUCT_STATUS } from '@/constants/stall'
+import type { ProductStat } from '@/types/panelType'
 import type { Product } from '@/types/productType'
 import { formatMoney } from '@/utils/cacaos'
+import { cn } from '@/utils/cn'
 import { stagger } from '@/utils/stagger'
 
+import { isLowStock } from './stats/statsUtils'
 import { ProductRowActions } from './productRowActions'
 
 interface ProductRowProps {
 	product: Product
 	cover?: string
 	index: number
+	stat?: ProductStat
 }
 
 const stockLabel = ({
@@ -26,8 +30,10 @@ export const ProductRow = memo(function ProductRow({
 	product,
 	cover,
 	index,
+	stat,
 }: ProductRowProps) {
 	const [statusLabel, statusClass] = PRODUCT_STATUS[product.status]
+	const low = isLowStock(product)
 
 	return (
 		<li
@@ -61,6 +67,14 @@ export const ProductRow = memo(function ProductRow({
 						<span className='num'>{stockLabel(product)}</span>
 					</span>
 				</span>
+				{stat && (
+					<span className={cn('row__stats', low && 'is-low')}>
+						{stat.trades === 1 ? '1 trueque' : `${stat.trades} trueques`}
+						{' · '}
+						{stat.pending} por canjear
+						{product.stockLeft !== null && ` · quedan ${product.stockLeft}`}
+					</span>
+				)}
 			</span>
 			{product.reviewNote && (
 				<span className='prow__reason'>

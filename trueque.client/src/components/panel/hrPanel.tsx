@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 
 import { ReviewCard } from '@/components/review/reviewCard'
-import { DemoNote, EmptyState } from '@/components/ui/stateViews'
+import { EmptyState } from '@/components/ui/stateViews'
 import { useCacaoValue } from '@/hooks/config/useConfig'
 import { useCovers } from '@/hooks/market/useImages'
 import {
@@ -63,7 +63,6 @@ export function HrPanel() {
 					/>
 				)
 			)}
-			<DemoNote>Productos y costos de prueba.</DemoNote>
 		</div>
 	)
 }

@@ -24,6 +24,13 @@ export function useReviews() {
 	})
 }
 
+export function useCompanyStats(companyId: string) {
+	return useQuery({
+		queryKey: QUERY_KEYS.companyStats(companyId),
+		queryFn: () => services.panel.companyStats(companyId),
+	})
+}
+
 export function useRefreshPanel() {
 	const client = useQueryClient()
 	return () => {

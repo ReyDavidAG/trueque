@@ -1,6 +1,6 @@
 import { Icon } from '@/components/ui/icon'
 import type { CategoryInfo } from '@/types/productType'
-import { formatMoney } from '@/utils/cacaos'
+import { cacaos, formatMoney } from '@/utils/cacaos'
 import { cn } from '@/utils/cn'
 
 interface Props {
@@ -54,7 +54,7 @@ export function PriceSlider({
 					step={1}
 					value={value}
 					aria-label={`Precio a aprobar de ${name}`}
-					aria-valuetext={`${value} yemas`}
+					aria-valuetext={cacaos(value)}
 					onChange={e => onChange(Number(e.target.value))}
 				/>
 			</div>

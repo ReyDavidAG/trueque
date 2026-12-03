@@ -1,6 +1,14 @@
-import type { Budget, Company, PriceReview } from '@/types/panelType'
+import type {
+	Budget,
+	Company,
+	CompanyStats,
+	PriceReview,
+} from '@/types/panelType'
 
 import { supabase, toMessage, trueque } from '../supabase/supabaseClient'
+
+import { dashboardRepository } from './dashboardRepository'
+import { productRepository } from './productRepository'
 
 export interface PanelRepository {
 	budgets(): Promise<Budget[]>
@@ -12,6 +20,7 @@ export interface PanelRepository {
 		finalPrice: number | null,
 		note: string | null
 	): Promise<void>
+	companyStats(companyId: string): Promise<CompanyStats>
 }
 
 export const panelRepository: PanelRepository = {
@@ -82,5 +91,56 @@ export const panelRepository: PanelRepository = {
 			p_note: note,
 		})
 		if (error) throw new Error(toMessage(error))
+	},
+	async companyStats(companyId) {
+		const [products, dash] = await Promise.all([
+			productRepository.list(),
+			dashboardRepository.load(),
+		])
+		const t = dash.totals
+		return {
+			products: products
+				.filter(p => p.companyId === companyId)
+				.map(p => ({
+					productId: p.id,
+					trades: 0,
+					trades30d: 0,
+					yemas: 0,
+					used: 0,
+					pending: 0,
+					expired: 0,
+					lastTradeAt: null,
+					canAfford: 0,
+				})),
+			months: [],
+			coupons: {
+				pending: 0,
+				pendingCost: 0,
+				expiringSoon: 0,
+				used: 0,
+				expired: 0,
+			},
+			buyers: { total: 0, byArea: [] },
+			yemas: {
+				totalPeople: t.totalPeople,
+				holders: t.activePeople,
+				outstanding: t.outstanding,
+				earned: t.earned,
+				spent: t.spent,
+				expiring60d: t.expiringThisMonth,
+				average: t.activePeople
+					? Math.round(t.outstanding / t.activePeople)
+					: 0,
+				byArea: dash.areas.map(a => ({
+					area: a.area,
+					people: a.people,
+					holders: a.people,
+					yemas: 0,
+				})),
+				byCompany: [],
+				buckets: [],
+			},
+			yemasByCompany: [],
+		}
 	},
 }

@@ -1,0 +1,106 @@
+.panel-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-md);
+	margin-bottom: var(--space-lg);
+}
+.panel-top__intro,
+.panel-top .budget {
+	display: grid;
+	gap: var(--space-md);
+	align-content: space-between;
+	min-width: 0;
+	padding: var(--space-md) var(--space-lg);
+	border-radius: var(--radius-lg);
+	background: var(--color-estraza);
+	box-shadow: var(--shadow-card);
+}
+.panel-top__intro {
+	padding: var(--space-xs) 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.panel-top__text {
+	display: grid;
+	gap: var(--space-2xs);
+}
+.panel-top__text :is(.kicker, .h1, .lede) {
+	margin: 0;
+}
+.panel-top__text .h1 {
+	font-size: var(--text-2xl);
+	line-height: 1.1;
+}
+.panel-top__text .lede {
+	font-size: var(--text-sm);
+}
+.panel-top .panel-actions {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-xs);
+}
+.panel-top .panel-actions .btn {
+	width: 100%;
+	justify-content: center;
+}
+.panel-top .budget {
+	gap: var(--space-sm);
+	align-content: start;
+}
+.panel-top .budget__head .h4 {
+	margin: 0;
+	font-size: var(--text-base);
+}
+.panel-top .budget__total {
+	margin: 0;
+	font-size: var(--text-sm);
+}
+.panel-top .budget__total b {
+	font-size: var(--text-xl);
+}
+.panel-top .budget__bar {
+	height: 12px;
+}
+.panel-top .budget__legend {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-sm);
+	margin: 0;
+}
+.panel-top .budget__legend > div {
+	min-width: 0;
+}
+.panel-top .budget__legend dt {
+	font-size: var(--text-xs);
+}
+.panel-top .budget__legend dd {
+	margin: 0;
+	font-size: var(--text-base);
+	overflow-wrap: anywhere;
+}
+.panel-top .budget__note {
+	margin: 0;
+	font-size: var(--text-xs);
+}
+@media (min-width: 900px) {
+	.panel-top.has-budget {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		align-items: stretch;
+	}
+}
+@media (max-width: 419px) {
+	.panel-top .budget {
+		padding: var(--space-md);
+	}
+	.panel-top .budget__legend {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2xs);
+	}
+	.panel-top .budget__legend > div {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--space-sm);
+	}
+}

@@ -1,4 +1,5 @@
 @import './panels/shared.css';
+@import './panels/notes.css';
 @import './panels/explainer.css';
 @import './panels/stallPhoto.css';
 @import './panels/productDetail.css';
@@ -16,9 +17,11 @@
 @import './panels/dashboard.css';
 @import './panels/explainerHead.css';
 @import './panels/tour.css';
-@import './panels/chispaLink.css';
+@import './panels/extras.css';
 @import './panels/booth.css';
 @import './panels/easterEggs.css';
 @import './panels/confirmPublish.css';
 @import './panels/pager.css';
 @import './panels/gifts.css';
+@import './panels/panelTop.css';
+@import './panels/panelStats.css';

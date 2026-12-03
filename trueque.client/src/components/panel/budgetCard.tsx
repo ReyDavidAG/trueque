@@ -8,9 +8,9 @@ const KEY = 'trueque.safe-open'
 
 const readOpen = () => {
 	try {
-		return localStorage.getItem(KEY) === '1'
+		return localStorage.getItem(KEY) !== '0'
 	} catch {
-		return false
+		return true
 	}
 }
 
@@ -79,7 +79,6 @@ export function BudgetVault({ budget }: { budget: Budget }) {
 		<section className='budget' aria-label={`Presupuesto ${budget.period}`}>
 			<div className='budget__head'>
 				<h2 className='h4'>Presupuesto {budget.period}</h2>
-				<span className='tag-example'>Prueba</span>
 				<button
 					type='button'
 					className='btn btn--sm btn--ghost budget__toggle'

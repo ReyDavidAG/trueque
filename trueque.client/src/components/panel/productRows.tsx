@@ -1,4 +1,5 @@
 import { useCategories } from '@/hooks/market/useMarket'
+import type { ProductStat } from '@/types/panelType'
 import type { Category, Product } from '@/types/productType'
 
 import { ProductRow } from './productRow'
@@ -16,9 +17,10 @@ const groupByCategory = (products: Product[]) => {
 interface ProductRowsProps {
 	products: Product[]
 	covers: Map<string, string>
+	stats?: Map<string, ProductStat>
 }
 
-export function ProductRows({ products, covers }: ProductRowsProps) {
+export function ProductRows({ products, covers, stats }: ProductRowsProps) {
 	const groups = groupByCategory(products)
 	const { data: categories = [] } = useCategories()
 	const label = (code: Category) =>
@@ -39,6 +41,7 @@ export function ProductRows({ products, covers }: ProductRowsProps) {
 								key={product.id}
 								product={product}
 								cover={covers.get(product.id)}
+								stat={stats?.get(product.id)}
 								index={index}
 							/>
 						))}

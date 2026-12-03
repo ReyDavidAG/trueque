@@ -12,6 +12,7 @@ export const QUERY_KEYS = {
 	receipt: (folio: string) => ['trades', folio] as const,
 	budgets: ['panel', 'budgets'] as const,
 	reviews: ['panel', 'reviews'] as const,
+	companyStats: (companyId: string) => ['panel', 'stats', companyId] as const,
 	config: ['catalog', 'config'] as const,
 	images: (id: string) => ['products', id, 'images'] as const,
 	covers: (ids: string) => ['products', 'covers', ids] as const,

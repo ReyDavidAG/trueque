@@ -60,7 +60,7 @@ export const ReviewCard = memo(function ReviewCard({
 							? 'Rechazado; la empresa ve tu motivo'
 							: decision === 'adjusted'
 								? `Ajustado a ${cacaos(value)} y publicado`
-								: `Aprobado: ${p.name} ya está en la despensa`
+								: `Aprobado: ${p.name} ya está en la tiendita`
 					),
 				onError: e => toast.error(e.message),
 			}
