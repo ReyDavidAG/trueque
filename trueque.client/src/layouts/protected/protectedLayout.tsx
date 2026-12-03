@@ -23,12 +23,8 @@ export default function ProtectedLayout() {
 				Saltar al contenido
 			</a>
 			<TopBar items={items} />
-			<div className='demo-ribbon' role='note'>
-				<Icon name='info' />
-				<span>Demo de La Despensa · yemas y productos de prueba</span>
-			</div>
 			<main id='main' className='page' tabIndex={-1}>
-				<Suspense fallback={<LoadingPage />}>
+				<Suspense key={coin.id} fallback={<LoadingPage />}>
 					<RouteFade />
 				</Suspense>
 			</main>

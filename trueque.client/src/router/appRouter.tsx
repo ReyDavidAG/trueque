@@ -1,6 +1,7 @@
 import { lazy } from 'react'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 
+import { ROUTES } from '@/constants/routes'
 import AuthGuard from '@/layouts/auth/authGuard'
 import GiftsGuard from '@/layouts/auth/giftsGuard'
 import RoleGuard from '@/layouts/auth/roleGuard'
@@ -21,8 +22,7 @@ const TradeReviewPage = lazy(
 const TradeReceiptPage = lazy(
 	() => import('@/pages/trade/receipt/tradeReceiptPage')
 )
-const WalletPage = lazy(() => import('@/pages/wallet/walletPage'))
-const CouponsPage = lazy(() => import('@/pages/coupons/couponsPage'))
+const ProfilePage = lazy(() => import('@/pages/profile/profilePage'))
 const EarnPage = lazy(() => import('@/pages/earn/earnPage'))
 const PanelPage = lazy(() => import('@/pages/panel/panelPage'))
 const ProductFormPage = lazy(
@@ -52,8 +52,15 @@ const router = createBrowserRouter([
 					{ path: '/products/:id', element: <ProductDetailPage /> },
 					{ path: '/trade/:id', element: <TradeReviewPage /> },
 					{ path: '/trades/:folio', element: <TradeReceiptPage /> },
-					{ path: '/wallet', element: <WalletPage /> },
-					{ path: '/coupons', element: <CouponsPage /> },
+					{ path: ROUTES.profile, element: <ProfilePage /> },
+					{
+						path: '/wallet',
+						element: <Navigate to={ROUTES.wallet} replace />,
+					},
+					{
+						path: '/coupons',
+						element: <Navigate to={ROUTES.coupons} replace />,
+					},
 					{ path: '/earn', element: <EarnPage /> },
 					{
 						element: <RoleGuard roles={['company', 'hr']} />,

@@ -66,10 +66,14 @@ export function Ticket3d({
 	c,
 	i,
 	place,
+	selected = false,
+	onSelect,
 }: {
 	c: CouponCard
 	i: number
 	place: string
+	selected?: boolean
+	onSelect?: () => void
 }) {
 	const [now] = useState(Date.now)
 	const [seen] = useState(() => tornList().includes(c.orderFolio))
@@ -119,10 +123,14 @@ export function Ticket3d({
 				c.state !== 'valid' && `is-${c.state}`,
 				soon && 'is-soon',
 				flipped && 'is-flipped',
-				tearing && 'is-tearing'
+				tearing && 'is-tearing',
+				onSelect && 'is-selectable',
+				selected && 'is-selected'
 			)}
 			data-stall={c.stall}
 			style={{ '--i': i, '--turns': turns } as CSSProperties}
+			aria-current={selected || undefined}
+			onClick={onSelect}
 			onPointerMove={tilt}
 			onPointerLeave={rest}>
 			<div ref={card} className='ticket3d__card'>
@@ -142,6 +150,12 @@ export function Ticket3d({
 								<span className={cn(soon && 'ticket3d__due')}>{note}</span> ·{' '}
 								{place}
 							</p>
+							{onSelect && !selected && (
+								<button type='button' className='ticket3d__steps'>
+									<Icon name='arrowRight' />
+									Ver detalles
+								</button>
+							)}
 							{c.state === 'valid' && (
 								<button
 									type='button'

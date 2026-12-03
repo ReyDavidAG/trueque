@@ -63,26 +63,20 @@ export function UserMenu() {
 					<Link
 						ref={firstRef}
 						className='menu-item'
-						to={ROUTES.wallet}
+						to={ROUTES.profile}
 						onClick={() => setOpen(false)}>
-						<Icon name='store' />
-						Mis yemas
+						<Icon name='user' />
+						Mi perfil
 					</Link>
-					<Link
-						className='menu-item'
-						to={ROUTES.coupons}
-						onClick={() => setOpen(false)}>
-						<Icon name='ticket' />
-						Mis cupones
-					</Link>
+					<ThemeOptions name='theme-menu-inline' className='menu__theme' />
+					<CoinOptions />
 					<button className='menu-item' type='button' onClick={leave}>
 						<Icon name='logout' />
 						Salir
 					</button>
 					<p className='menu__version'>
-						La Despensa{' '}
-						<span className='num'>v{import.meta.env.VITE_APP_VERSION}</span> ·
-						demostración
+						La tiendita{' '}
+						<span className='num'>v{import.meta.env.VITE_APP_VERSION}</span>
 					</p>
 				</Popover.Content>
 			</Popover.Portal>

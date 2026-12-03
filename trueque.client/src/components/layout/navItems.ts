@@ -10,8 +10,8 @@ export interface NavItem {
 }
 
 const ITEMS = {
-	market: { to: ROUTES.market, label: 'La despensa', icon: 'store', end: true },
-	coupons: { to: ROUTES.coupons, label: 'Mis cupones', icon: 'ticket' },
+	market: { to: ROUTES.market, label: 'La tienda', icon: 'store', end: true },
+	profile: { to: ROUTES.profile, label: 'Mi perfil', icon: 'user' },
 	earn: { to: ROUTES.earn, label: 'Cómo gano', icon: 'spark' },
 	panel: { to: ROUTES.panel, label: 'Mi anaquel', icon: 'building' },
 	redeem: { to: ROUTES.redeem, label: 'Canjear', icon: 'scan' },
@@ -24,8 +24,8 @@ const ITEMS = {
 type ItemKey = keyof typeof ITEMS
 
 const BY_ROLE: Record<Role, ItemKey[]> = {
-	member: ['market', 'coupons', 'earn'],
-	company: ['market', 'panel', 'redeem', 'coupons'],
+	member: ['market', 'profile', 'earn'],
+	company: ['market', 'panel', 'redeem', 'profile'],
 	hr: ['market', 'review', 'gifts', 'dashboard', 'settings'],
 }
 

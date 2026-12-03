@@ -11,7 +11,7 @@
 	}
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
 	.page {
 		padding-bottom: var(--space-3xl);
 	}
