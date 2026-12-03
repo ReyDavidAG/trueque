@@ -3,8 +3,8 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 
 import { ConfirmStep } from '@/components/auth/confirmStep'
 import { NumberStep } from '@/components/auth/numberStep'
-import { StallsScene } from '@/components/auth/stallsScene'
-import { SquishEgg } from '@/components/layout/squishEgg'
+import { SwapScene } from '@/components/auth/swapScene'
+import { SquishShop } from '@/components/layout/squishShop'
 import { Wordmark } from '@/components/ui/art'
 import { ROUTES } from '@/constants/routes'
 import { useSession } from '@/hooks/auth/useSession'
@@ -55,13 +55,13 @@ export default function SignInPage() {
 		<div className='signin'>
 			<section className='signin__story'>
 				<span className='signin__brand'>
-					<SquishEgg />
+					<SquishShop />
 					<Wordmark mark={null} />
 				</span>
-				<h1 className='display'>Tus ideas llenan tu despensa.</h1>
+				<h1 className='display'>Tus ideas llenan tu tiendita.</h1>
 				<p className='lede'>
-					Cada chispa que ayuda a resolver un reto te da yemas. Aquí las cambias
-					por productos y servicios de las empresas del grupo.
+					Cada idea que ayuda a resolver un reto te da monedas. Aquí las cambias
+					por cupones de productos y servicios de las empresas del grupo.
 				</p>
 			</section>
 			<section className='signin__panel'>
@@ -76,7 +76,7 @@ export default function SignInPage() {
 				)}
 			</section>
 			<div className='signin__scene'>
-				<StallsScene />
+				<SwapScene />
 			</div>
 		</div>
 	)
