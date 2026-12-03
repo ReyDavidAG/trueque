@@ -10,6 +10,7 @@ import { useCompanyMap, useProducts } from '@/hooks/market/useMarket'
 import { useBudgets } from '@/hooks/panel/usePanel'
 import LoadingPage from '@/pages/core/loading/loadingPage'
 import { formatMoney } from '@/utils/cacaos'
+import { coinThe, coinWord } from '@/utils/coin'
 
 export default function DashboardPage() {
 	const dash = useDashboard()
@@ -38,10 +39,11 @@ export default function DashboardPage() {
 			<header className='page-head page-head--row'>
 				<div>
 					<p className='kicker'>RH y dirección · {year}</p>
-					<h1 className='h1'>Cómo va La Despensa</h1>
+					<h1 className='h1'>Cómo va La tiendita</h1>
 					<p className='lede'>
-						Lo que se ha dado, lo que se ha cambiado y lo que se debe, en yemas
-						y en pesos (1 yema = {formatMoney(cacaoValue)}).
+						Lo que se ha dado, lo que se ha cambiado y lo que se debe, en{' '}
+						{coinWord()}y en pesos (1 {coinWord(1)} = {formatMoney(cacaoValue)}
+						).
 					</p>
 				</div>
 				<span className='tag-example'>
@@ -108,7 +110,7 @@ export default function DashboardPage() {
 					}))}
 				/>
 				<BarList
-					title='De dónde salen las yemas'
+					title={`De dónde salen ${coinThe()}`}
 					tone='warm'
 					note='Cada fuente nueva (por ejemplo, ahorro validado) es una regla más en Ajustes.'
 					rows={d.sources.map(s => ({

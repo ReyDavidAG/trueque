@@ -152,6 +152,13 @@ Trueque.Infrastructure/ EF Core sobre SQL Server; cupones en el sistema de RH
 
 Las funciones de Supabase pasan a comandos del API. Los abonos pasan a eventos de dominio (chispa, insignia, ahorro validado, proyecto implementado). Auth0 queda como único login.
 
+## Monedas por empresa (sólo modo local, en prueba)
+
+- Cada empresa del grupo tiene su moneda: Yema, Dona, Herradura, Kilómetro, Grano, Canasta, Molde, Viga, Huesito, Latido, Escudo y Angus. Varias empresas pueden compartir una.
+- La moneda cambia el dibujo y el nombre en toda la app («Tienes 250 donas»). Valen lo mismo: sólo es cómo se ve.
+- Se asigna por la empresa de quien entra (`companyCoin` en `constants/coins.ts`). Mientras se evalúa, el menú de cuenta trae «Moneda · vista previa» para ver cualquiera.
+- Pendiente: en Supabase todas las empresas muestran Yema hasta decidir dónde se guarda la moneda (tabla propia en `trueque`, sin tocar `public.companies` de Chispa). Los colores de cada moneda son sugerencias; los oficiales los da mercadotecnia.
+
 ## Preguntas abiertas
 
 1. ¿Se pueden regalar cacaos entre compañeros? Si sí, ¿con tope?

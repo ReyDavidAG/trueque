@@ -8,6 +8,7 @@ import type { Product } from '@/types/productType'
 import type { Lot } from '@/types/walletType'
 import { cacaos, formatMoney } from '@/utils/cacaos'
 import { cn } from '@/utils/cn'
+import { coinWord } from '@/utils/coin'
 import { daysUntil, shortDate } from '@/utils/dates'
 
 interface Props {
@@ -45,7 +46,7 @@ export function BuyBox({ product: p, balance, cacaoValue }: Props) {
 			<p className='buybox__price'>
 				<Coin className='buybox__coin' />
 				<b className='num'>{p.price}</b>
-				<span>{p.price === 1 ? 'yema' : 'yemas'}</span>
+				<span>{coinWord(p.price)}</span>
 			</p>
 			<p className='buybox__worth'>
 				Equivale a {formatMoney(p.price * cacaoValue)} en especie
@@ -85,7 +86,7 @@ export function BuyBox({ product: p, balance, cacaoValue }: Props) {
 					</button>
 					{!out && (
 						<Link className='buybox__help' to={ROUTES.earn}>
-							Cómo ganar más yemas
+							Cómo ganar más {coinWord()}
 							<Icon name='arrowRight' />
 						</Link>
 					)}
@@ -99,7 +100,7 @@ export function BuyBox({ product: p, balance, cacaoValue }: Props) {
 					</p>
 					{steps.length > 0 && (
 						<details className='buybox__lots'>
-							<summary>Qué yemas se usan</summary>
+							<summary>Qué {coinWord()} se usan</summary>
 							<p className='muted small'>Primero las que vencen antes.</p>
 							<ol className='pay__list' role='list'>
 								{steps.map(({ lot, take }) => (

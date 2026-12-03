@@ -8,10 +8,17 @@ import { useExplainerSlides } from '@/hooks/market/useExplainerSlides'
 import type { Product } from '@/types/productType'
 import { formatMoney } from '@/utils/cacaos'
 import { cn } from '@/utils/cn'
+import { coinA, coinWord } from '@/utils/coin'
 
 import { ExplainerTour } from './explainerTour'
 
-export function Explainer({ products }: { products: Product[] }) {
+export function Explainer({
+	products,
+	compact = false,
+}: {
+	products: Product[]
+	compact?: boolean
+}) {
 	const { slides, cacaoValue, lotMonths } = useExplainerSlides(products)
 	const tour = useExplainer(slides.length)
 	const opener = useRef<HTMLButtonElement>(null)
@@ -42,7 +49,11 @@ export function Explainer({ products }: { products: Product[] }) {
 
 	return (
 		<section
-			className={cn('explainer', visible && 'is-open')}
+			className={cn(
+				'explainer',
+				compact && 'explainer--chip',
+				visible && 'is-open'
+			)}
 			aria-labelledby='explainer-title'>
 			<button
 				ref={opener}
@@ -52,16 +63,30 @@ export function Explainer({ products }: { products: Product[] }) {
 				aria-expanded={visible}
 				onClick={toggle}>
 				<Coin className='explainer__coin' />
-				<span>
-					<b className='explainer__title' id='explainer-title'>
-						¿Qué es una yema?
-					</b>
-					<span className='explainer__value'>
-						1 yema = <b className='num'>{formatMoney(cacaoValue)}</b> en
-						productos · dura {lotMonths} meses
-					</span>
-				</span>
-				<Icon name='chevronDown' className='explainer__chev' />
+				{compact ? (
+					<>
+						<span className='explainer__chip-txt' id='explainer-title'>
+							¿Cómo consigo monedas?
+						</span>
+						<span className='explainer__chip-short' aria-hidden='true'>
+							¿Cómo gano?
+						</span>
+					</>
+				) : (
+					<>
+						<span>
+							<b className='explainer__title' id='explainer-title'>
+								¿Qué es {coinA()}?
+							</b>
+							<span className='explainer__value'>
+								1 {coinWord(1)} ={' '}
+								<b className='num'>{formatMoney(cacaoValue)}</b> en productos ·
+								dura {lotMonths} meses
+							</span>
+						</span>
+						<Icon name='chevronDown' className='explainer__chev' />
+					</>
+				)}
 			</button>
 			{open &&
 				createPortal(
@@ -85,10 +110,11 @@ export function Explainer({ products }: { products: Product[] }) {
 								<Coin className='explainer__coin' />
 								<span>
 									<b className='explainer__title' id='explainer-modal-title'>
-										¿Qué es una yema?
+										¿Qué es {coinA()}?
 									</b>
 									<span className='explainer__value'>
-										1 yema = <b className='num'>{formatMoney(cacaoValue)}</b> en
+										1 {coinWord(1)} ={' '}
+										<b className='num'>{formatMoney(cacaoValue)}</b> en
 										productos · dura {lotMonths} meses
 									</span>
 								</span>

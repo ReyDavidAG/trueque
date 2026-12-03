@@ -5,10 +5,11 @@ import { toast } from 'sonner'
 import { useSetRules } from '@/hooks/config/useConfig'
 import { type RulesForm, rulesSchema } from '@/schemas/settings/settings.schema'
 import type { EarningRule } from '@/types/walletType'
+import { coinTitle } from '@/utils/coin'
 
 import { SettingsCard } from './settingsCard'
 
-const SOURCE = { chispa: 'Chispa', insignias: 'Insignias', rh: 'RH' } as const
+const SOURCE = { chispa: 'Ideas', insignias: 'Insignias', rh: 'RH' } as const
 
 export function RulesSection({ rules }: { rules: EarningRule[] }) {
 	const set = useSetRules()
@@ -51,7 +52,7 @@ export function RulesSection({ rules }: { rules: EarningRule[] }) {
 					<thead>
 						<tr>
 							<th scope='col'>Acción</th>
-							<th scope='col'>Yemas</th>
+							<th scope='col'>{coinTitle()}</th>
 							<th scope='col'>
 								Tope al mes<small>vacío = sin tope</small>
 							</th>
@@ -79,7 +80,7 @@ export function RulesSection({ rules }: { rules: EarningRule[] }) {
 										<input
 											className='input input--sm num'
 											inputMode='numeric'
-											aria-label={`Yemas por ${r.label}`}
+											aria-label={`${coinTitle()} por ${r.label}`}
 											{...register(`rules.${i}.cacaos`)}
 										/>
 									)}

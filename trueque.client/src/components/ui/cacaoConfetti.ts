@@ -1,5 +1,5 @@
-import { coinSprite } from '@/components/ui/cacaoRain'
 import { EGG_PATH } from '@/utils/artDrawing'
+import { coinSprite } from '@/utils/coin'
 import { prefersReducedMotion } from '@/utils/reducedMotion'
 
 const GRAVITY = 1400
@@ -64,7 +64,7 @@ export function burstCacao(origin?: Origin) {
 	const g = canvas.getContext('2d')
 	if (!g) return
 	document.body.append(canvas)
-	const coin = coinSprite(Math.round(40 * dpr), css)
+	const coin = coinSprite(Math.round(40 * dpr))
 	const egg = eggSprite(Math.round(40 * dpr), css)
 	const chips = CHIPS.map(n => css.getPropertyValue(n).trim())
 	const reach = Math.max(W, H)

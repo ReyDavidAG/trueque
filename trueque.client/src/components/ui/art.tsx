@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react'
 
-import { artBody, EGG, YOLK } from '@/utils/artDrawing'
+import type { CoinId } from '@/constants/coins'
+import { useCoin } from '@/context/coin/coinContext'
+import { artBody } from '@/utils/artDrawing'
+import { coinMarkup } from '@/utils/coin'
 import { qrPaths } from '@/utils/qr'
+import { SHOP_PAINT, shopParts } from '@/utils/shopMark'
 
 export function Art({ id, label = '' }: { id: string; label?: string }) {
 	const body = artBody(id)
@@ -20,16 +24,23 @@ export function Art({ id, label = '' }: { id: string; label?: string }) {
 	)
 }
 
-export function Coin({ className = '' }: { className?: string }) {
+export function Coin({
+	className = '',
+	coin,
+}: {
+	className?: string
+	coin?: CoinId
+}) {
+	const current = useCoin()
+	const id = coin ?? current.id
 	return (
 		<svg
 			className={`coin ${className}`}
+			data-coin={id}
 			viewBox='0 0 512 512'
 			aria-hidden='true'
 			focusable='false'
-			dangerouslySetInnerHTML={{
-				__html: `<circle class="coin__rim" cx="256" cy="256" r="246"/><circle class="coin__face" cx="256" cy="256" r="224"/><circle class="coin__ring" cx="256" cy="256" r="200"/>${YOLK}`,
-			}}
+			dangerouslySetInnerHTML={{ __html: coinMarkup(id) }}
 		/>
 	)
 }

@@ -7,8 +7,9 @@ import {
 	useMarkAllRead,
 	useNotifications,
 } from '@/hooks/notifications/useNotifications'
-import type { NotificationKind } from '@/types/configType'
+import type { NotificationItem, NotificationKind } from '@/types/configType'
 import { cn } from '@/utils/cn'
+import { coinWord } from '@/utils/coin'
 import { shortDate } from '@/utils/dates'
 
 const ICON: Record<NotificationKind, IconName> = {

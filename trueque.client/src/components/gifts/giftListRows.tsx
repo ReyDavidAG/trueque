@@ -3,6 +3,7 @@ import { type UseFieldArrayReturn, useFormContext } from 'react-hook-form'
 import { TextField } from '@/components/panel/textField'
 import { Icon } from '@/components/ui/icon'
 import type { GrantForm } from '@/schemas/grants/grant.schema'
+import { coinTitle } from '@/utils/coin'
 
 export function GiftListRows({
 	list,
@@ -26,7 +27,7 @@ export function GiftListRows({
 					/>
 					<TextField
 						id={`g-amt-${i}`}
-						label='Yemas'
+						label={coinTitle()}
 						hint='Para esta persona.'
 						error={errors?.[i]?.amount?.message}
 						className='input--sm num'

@@ -10,6 +10,7 @@ import type { Product } from '@/types/productType'
 import type { EarningRule } from '@/types/walletType'
 import { cacaos, formatMoney } from '@/utils/cacaos'
 import { cn } from '@/utils/cn'
+import { coinA, coinThe, coinWord } from '@/utils/coin'
 
 import { SettingsCard } from './settingsCard'
 
@@ -39,7 +40,8 @@ export function ValueSection({ cacaoValue, rules, products }: Props) {
 		set.mutate(
 			{ cacaoValue: Number(v.cacaoValue) },
 			{
-				onSuccess: () => toast.success('Valor de la yema actualizado'),
+				onSuccess: () =>
+					toast.success(`Valor de ${coinThe(false)} actualizado`),
 				onError: e => toast.error(e.message),
 			}
 		)
@@ -47,12 +49,12 @@ export function ValueSection({ cacaoValue, rules, products }: Props) {
 	return (
 		<SettingsCard
 			id='value'
-			title='Valor de la yema'
+			title={`Valor de ${coinThe(false)}`}
 			lede='La equivalencia que usa todo el sistema para sugerir precios y mostrar costos.'
 			busy={set.isPending}
 			onSubmit={e => void submit(e)}>
 			<div className='field'>
-				<label htmlFor='s-value'>Pesos por yema</label>
+				<label htmlFor='s-value'>Pesos por {coinWord(1)}</label>
 				<span className='input-affix'>
 					<span>$</span>
 					<input
@@ -66,14 +68,14 @@ export function ValueSection({ cacaoValue, rules, products }: Props) {
 				</span>
 				<p className={cn('field__help', error && 'is-error')} id='s-value-help'>
 					{error ??
-						'Con esto se sugiere el precio de cada producto (su costo entre este valor) y se muestra cuánto vale una yema.'}
+						`Con esto se sugiere el precio de cada producto (su costo entre este valor) y se muestra cuánto vale ${coinA()}.`}
 				</p>
 			</div>
 			<div className='impact'>
 				{done && (
 					<p>
 						<Coin />
-						Una chispa implementada ({cacaos(done.cacaos)}) equivale a{' '}
+						Una idea implementada ({cacaos(done.cacaos)}) equivale a{' '}
 						<b>{formatMoney(done.cacaos * value)}</b>.
 					</p>
 				)}

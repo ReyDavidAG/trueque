@@ -1,17 +1,27 @@
 import { Coin } from '@/components/ui/art'
 import { CountUp } from '@/components/ui/countUp'
 import { cn } from '@/utils/cn'
+import { coinWord } from '@/utils/coin'
 
 interface Props {
 	balance: number
 	earned: number
 	spent: number
 	expiringSoon: number
+	inline?: boolean
 }
 
-export function WalletCard({ balance, earned, spent, expiringSoon }: Props) {
+export function WalletCard({
+	balance,
+	earned,
+	spent,
+	expiringSoon,
+	inline = false,
+}: Props) {
 	return (
-		<section className='wallet' aria-label='Tu saldo'>
+		<section
+			className={cn('wallet', inline && 'wallet--inline')}
+			aria-label='Tu saldo'>
 			<div className='wallet__coins' aria-hidden='true'>
 				<Coin className='wallet__coin is-back' />
 				<Coin className='wallet__coin' />
@@ -20,7 +30,7 @@ export function WalletCard({ balance, earned, spent, expiringSoon }: Props) {
 				<span className='num'>
 					<CountUp to={balance} />
 				</span>
-				<span>{balance === 1 ? 'yema' : 'yemas'}</span>
+				<span>{coinWord(balance)}</span>
 			</p>
 			<dl className='wallet__stats'>
 				<div>

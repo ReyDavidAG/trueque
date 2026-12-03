@@ -5,6 +5,7 @@ import type {
 	Movement,
 	MovementKind,
 } from '@/types/walletType'
+import { capitalize, coinThe, coinWord } from '@/utils/coin'
 
 import { toMessage, trueque } from '../supabase/supabaseClient'
 
@@ -29,9 +30,10 @@ interface MovementRow {
 const GRANT_SOURCE = 'trueque.grant'
 
 const toYemas = (text: string) =>
-	text.replace(
-		/\bcacao(s?)\b/gi,
-		(word, plural: string) => (word[0] === 'C' ? 'Yema' : 'yema') + plural
+	text.replace(/\bcacao(s?)\b/gi, (word, plural: string) =>
+		word[0] === 'C'
+			? capitalize(coinWord(plural ? 2 : 1))
+			: coinWord(plural ? 2 : 1)
 	)
 
 function labelOf(r: MovementRow) {
@@ -40,11 +42,11 @@ function labelOf(r: MovementRow) {
 
 function rawLabel(r: MovementRow) {
 	if (r.kind === 'earn' && r.source === GRANT_SOURCE)
-		return `${r.note ?? 'Regalo de yemas'} · ${r.source_ref}`
+		return `${r.note ?? `Regalo de ${coinWord()}`} · ${r.source_ref}`
 	if (r.kind === 'earn')
 		return r.note ?? `${r.rule?.label ?? 'Abono'} · ${r.source_ref}`
 	if (r.kind === 'spend') return `Canje ${r.source_ref}`
-	if (r.kind === 'expire') return `Vencieron las yemas de ${r.source_ref}`
+	if (r.kind === 'expire') return `Vencieron ${coinThe()} de ${r.source_ref}`
 	if (r.kind === 'refund') return `Devolución · ${r.source_ref}`
 	return r.note ?? 'Ajuste'
 }

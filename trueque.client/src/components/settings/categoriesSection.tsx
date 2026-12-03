@@ -11,6 +11,7 @@ import {
 	categoriesSchema,
 } from '@/schemas/settings/settings.schema'
 import type { CategoryInfo, Product } from '@/types/productType'
+import { coinWord } from '@/utils/coin'
 import { plural } from '@/utils/plural'
 
 import { NewCategoryForm } from './newCategoryForm'
@@ -66,7 +67,7 @@ export function CategoriesSection({ categories, products }: Props) {
 		<SettingsCard
 			id='categories'
 			title='Categorías'
-			lede='Qué se ofrece en la despensa y su rango de precio. Una categoría nueva es un renglón; no se borran, se apagan.'
+			lede='Qué se ofrece en la tiendita y su rango de precio. Una categoría nueva es un renglón; no se borran, se apagan.'
 			busy={set.isPending}
 			onSubmit={e => void submit(e)}>
 			{categories.map((c, i) => {
@@ -86,7 +87,7 @@ export function CategoriesSection({ categories, products }: Props) {
 						<TextField
 							id={`s-min-${c.code}`}
 							label='Mínimo'
-							hint='yemas'
+							hint={coinWord()}
 							error={errors?.[i]?.min?.message}
 							className='input--sm num'
 							inputMode='numeric'
@@ -95,7 +96,7 @@ export function CategoriesSection({ categories, products }: Props) {
 						<TextField
 							id={`s-max-${c.code}`}
 							label='Máximo'
-							hint='yemas'
+							hint={coinWord()}
 							error={errors?.[i]?.max?.message}
 							className='input--sm num'
 							inputMode='numeric'
@@ -123,7 +124,7 @@ export function CategoriesSection({ categories, products }: Props) {
 							<p className='field__help category-row__note'>
 								<Icon name='info' />
 								{live
-									? `Tiene ${plural(live, 'producto publicado', 'productos publicados')}: siguen en la despensa, pero no entran nuevos.`
+									? `Tiene ${plural(live, 'producto publicado', 'productos publicados')}: siguen en la tiendita, pero no entran nuevos.`
 									: 'No tiene productos publicados. Dejará de recibir nuevos.'}
 							</p>
 						)}

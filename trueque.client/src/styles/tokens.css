@@ -56,8 +56,10 @@
 	--color-shadow: oklch(30% 0.1 258);
 	--color-scrim: oklch(18% 0.04 258 / 0.62);
 	--color-coin-rim: var(--color-tinta);
-	--color-coin-face: var(--color-estraza);
-	--color-coin-ring: var(--color-cascara-sombra);
+	--color-clara: oklch(99.6% 0.006 100);
+	--color-clara-sombra: oklch(89% 0.04 78);
+	--color-coin-face: var(--color-clara);
+	--color-coin-ring: var(--color-clara-sombra);
 	--font-display: 'Baloo 2 Variable', 'Nunito Variable', system-ui, sans-serif;
 	--font-body: 'Nunito Variable', system-ui, -apple-system, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;

@@ -9,27 +9,33 @@ import {
 	grantLimitsSchema,
 } from '@/schemas/settings/settings.schema'
 import type { StoreConfig } from '@/types/configType'
+import { coinTitle } from '@/utils/coin'
 
 import { SettingsCard } from './settingsCard'
 
-const FIELDS = [
-	['grantMaxPerPerson', 'Yemas por persona en un regalo', 'De 1 a 1,000.'],
+const fields = () =>
 	[
-		'grantMaxPerYear',
-		'Yemas de regalo por persona al año',
-		'Suma de todos los regalos. De 1 a 5,000.',
-	],
-	[
-		'grantMaxList',
-		'Personas en una lista',
-		'Para reconocimientos uno a uno. De 1 a 500.',
-	],
-	[
-		'grantMaxDaysAhead',
-		'Días hacia adelante para programar',
-		'Nunca hacia atrás. De 0 a 365.',
-	],
-] as const
+		[
+			'grantMaxPerPerson',
+			`${coinTitle()} por persona en un regalo`,
+			'De 1 a 1,000.',
+		],
+		[
+			'grantMaxPerYear',
+			`${coinTitle()} de regalo por persona al año`,
+			'Suma de todos los regalos. De 1 a 5,000.',
+		],
+		[
+			'grantMaxList',
+			'Personas en una lista',
+			'Para reconocimientos uno a uno. De 1 a 500.',
+		],
+		[
+			'grantMaxDaysAhead',
+			'Días hacia adelante para programar',
+			'Nunca hacia atrás. De 0 a 365.',
+		],
+	] as const
 
 export function GrantsSection({ config }: { config: StoreConfig }) {
 	const set = useSetConfig()
@@ -63,7 +69,7 @@ export function GrantsSection({ config }: { config: StoreConfig }) {
 			lede='Los topes que la base revisa al mandar un regalo a autorizar. El fondo del año lo define quien autoriza.'
 			busy={set.isPending}
 			onSubmit={e => void submit(e)}>
-			{FIELDS.map(([name, label, hint]) => (
+			{fields().map(([name, label, hint]) => (
 				<TextField
 					key={name}
 					id={`s-${name}`}

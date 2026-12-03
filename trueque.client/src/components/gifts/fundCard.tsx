@@ -6,6 +6,7 @@ import { useSetGrantFund } from '@/hooks/grants/useGrantActions'
 import type { GrantFund } from '@/types/grantType'
 import { cacaos, formatMoney } from '@/utils/cacaos'
 import { cn } from '@/utils/cn'
+import { coinWord } from '@/utils/coin'
 
 interface Props {
 	year: number
@@ -86,7 +87,7 @@ export function FundCard({ year, fund, canEdit }: Props) {
 			)}
 			{canEdit && (
 				<div className='field'>
-					<label htmlFor='fund-amount'>Fondo del año en yemas</label>
+					<label htmlFor='fund-amount'>Fondo del año en {coinWord()}</label>
 					<div className='field-inline'>
 						<input
 							id='fund-amount'

@@ -17,6 +17,7 @@ import { useBalance } from '@/hooks/wallet/useWallet'
 import LoadingPage from '@/pages/core/loading/loadingPage'
 import NotFoundPage from '@/pages/core/not_found/notFoundPage'
 import type { Product } from '@/types/productType'
+import { coinWord } from '@/utils/coin'
 
 const RELATED = 5
 
@@ -153,7 +154,7 @@ function ProductDetail({
 						<ol className='how-steps' role='list' aria-label='Cómo funciona'>
 							<li>
 								<b>1</b>
-								<span>Canjeas con tus yemas</span>
+								<span>Canjeas con tus {coinWord()}</span>
 							</li>
 							<li>
 								<b>2</b>

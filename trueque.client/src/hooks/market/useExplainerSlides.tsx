@@ -4,6 +4,7 @@ import { useConfig } from '@/hooks/config/useConfig'
 import { useRules } from '@/hooks/wallet/useWallet'
 import type { Product } from '@/types/productType'
 import { cacaos, formatMoney } from '@/utils/cacaos'
+import { coinAgree, coinWord } from '@/utils/coin'
 
 export type ExplainerSlide = { title: string; text: string; note?: ReactNode }
 
@@ -27,18 +28,18 @@ export function useExplainerSlides(products: Product[]) {
 
 	const slides: ExplainerSlide[] = [
 		{
-			title: 'Lo ganas en Chispa',
-			text: 'Cuando tu chispa avanza, publicas un reto o tu encargado te da una insignia.',
+			title: `Ganas ${coinWord()} con tus ideas`,
+			text: 'Cuando tu idea avanza, publicas un reto o tu encargado te da una insignia.',
 			note: implemented && (
 				<>
-					Una chispa implementada da <b>{cacaos(implemented.cacaos)}</b> (≈{' '}
+					Una idea implementada da <b>{cacaos(implemented.cacaos)}</b> (≈{' '}
 					{formatMoney(implemented.cacaos * cacaoValue)}).
 				</>
 			),
 		},
 		{
 			title: 'Eliges algo que te alcance',
-			text: 'Cada producto de la despensa tiene su precio en yemas. Con "Sólo lo que me alcanza" ves lo que ya puedes cambiar.',
+			text: `Cada producto de la tiendita tiene su precio en ${coinWord()}. Con "Sólo lo que me alcanza" ves lo que ya puedes cambiar.`,
 			note: cheapest && (
 				<>
 					Lo más barato hoy: <b>{cheapest.name.toLowerCase()}</b> por{' '}
@@ -48,7 +49,7 @@ export function useExplainerSlides(products: Product[]) {
 		},
 		{
 			title: 'Haces el trueque',
-			text: 'Se descuentan tus yemas y recibes un cupón con código.',
+			text: `Se descuentan tus ${coinWord()} y recibes un cupón con código.`,
 		},
 		{
 			title: 'Enseñas tu cupón',
@@ -56,7 +57,7 @@ export function useExplainerSlides(products: Product[]) {
 		},
 		{
 			title: `Duran ${months} meses`,
-			text: 'Desde que las ganas. Al canjear se usan primero las más viejas, para que no se te venzan.',
+			text: `Desde que ${coinAgree('las')} ganas. Al canjear se usan primero ${coinAgree('las')} más ${coinAgree('viejas')}, para que no se te venzan.`,
 		},
 	]
 

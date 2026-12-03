@@ -102,27 +102,17 @@
 	stroke: var(--color-ink);
 	stroke-width: 18;
 }
-.egg__yolk,
-.coin__yolk {
+.egg__yolk {
 	fill: var(--color-maiz);
 }
-.egg__shine,
-.coin__shine {
-	fill: var(--color-estraza);
+.egg__shine {
+	fill: var(--color-clara);
 	opacity: 0.85;
-}
-.coin__yolk-edge {
-	fill: none;
-	stroke: var(--color-maiz-2);
-	stroke-width: 16;
 }
 .coin {
 	width: 18px;
 	height: 18px;
 	flex: none;
-}
-.coin__rim {
-	fill: var(--color-coin-rim);
 }
 .coin__face {
 	fill: var(--color-coin-face);
@@ -168,7 +158,7 @@
 	width: 28px;
 	height: 28px;
 }
-.purse-chip__bean .coin__rim {
+.purse-chip__bean .coin[data-coin='yema'] .coin__rim {
 	fill: var(--color-estraza);
 }
 
@@ -211,6 +201,43 @@
 .role-chip:hover {
 	background: var(--color-amate-2);
 }
+.topbar__inner > * {
+	min-width: 0;
+}
+.menu__theme {
+	display: none;
+}
+@media (max-width: 599px) {
+	.topbar__actions > .theme-btn {
+		display: none;
+	}
+	.menu__theme {
+		display: grid;
+		margin: 0;
+		padding: var(--space-xs) 0 0;
+		border: 0;
+	}
+}
+@media (max-width: 399px) {
+	.topbar__brand .squish-shop {
+		display: none;
+	}
+}
+@media (pointer: coarse) {
+	.topbar__actions .bell,
+	.topbar__actions .theme-btn {
+		width: 44px;
+		height: 44px;
+	}
+	.purse-chip,
+	.role-chip {
+		min-height: 44px;
+	}
+	.role-chip {
+		min-width: 44px;
+		justify-content: center;
+	}
+}
 .menu {
 	width: 260px;
 	transform-origin: var(--radix-popover-content-transform-origin);
@@ -237,21 +264,6 @@
 }
 .menu-item:hover {
 	background: var(--color-amate-2);
-}
-
-.demo-ribbon {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
-	padding: 10px var(--gutter) 4px;
-	font-size: var(--text-xs);
-	color: var(--color-muted);
-	text-align: center;
-}
-.demo-ribbon .icon {
-	width: 14px;
-	height: 14px;
 }
 
 .tabbar {

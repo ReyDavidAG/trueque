@@ -4,6 +4,7 @@ import { ChipField } from '@/components/panel/chipField'
 import { TextField } from '@/components/panel/textField'
 import { LOT_MONTH_OPTIONS } from '@/constants/grants'
 import type { GrantForm } from '@/schemas/grants/grant.schema'
+import { capitalize, coinThe } from '@/utils/coin'
 import { isoDay } from '@/utils/dates'
 
 export function GiftStepWhen({ maxDaysAhead }: { maxDaysAhead: number }) {
@@ -22,7 +23,7 @@ export function GiftStepWhen({ maxDaysAhead }: { maxDaysAhead: number }) {
 				register={register('deliverOn')}
 			/>
 			<ChipField
-				legend='Las yemas vencen en'
+				legend={`${capitalize(coinThe())} vencen en`}
 				options={LOT_MONTH_OPTIONS.map(
 					m => [m, m === '1' ? '1 mes' : `${m} meses`] as const
 				)}

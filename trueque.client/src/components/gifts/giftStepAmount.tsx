@@ -2,6 +2,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { TextField } from '@/components/panel/textField'
 import type { GrantForm } from '@/schemas/grants/grant.schema'
+import { coinTitle } from '@/utils/coin'
 
 import { GiftTotals } from './giftTotals'
 
@@ -24,7 +25,7 @@ export function GiftStepAmount({ maxPerPerson, maxPerYear, totals }: Props) {
 			) : (
 				<TextField
 					id='g-amount'
-					label='Yemas por persona'
+					label={`${coinTitle()} por persona`}
 					hint={`Hasta ${maxPerPerson} por regalo y ${maxPerYear} de regalo al año por persona.`}
 					error={formState.errors.amount?.message}
 					className='num'

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import type { StoreConfig } from '@/types/configType'
+import { coinTitle, coinWord } from '@/utils/coin'
 import { isoDay } from '@/utils/dates'
 
 const whole = (msg: string) => z.string().trim().regex(/^\d+$/, msg)
@@ -23,7 +24,7 @@ const listItem = z.object({
 		.string()
 		.trim()
 		.regex(/^\d{5,}$/, 'Número de trabajador: 5 dígitos o más.'),
-	amount: whole('Yemas: un número entero.'),
+	amount: whole(`${coinTitle()}: un número entero.`),
 	note: z
 		.string()
 		.trim()
@@ -84,7 +85,7 @@ export const grantSchema = (limits: GrantLimits, ownNumber: string) =>
 			} else {
 				const n = Number(v.amount)
 				if (!/^\d+$/.test(v.amount.trim()) || n < 1 || n > max)
-					issue(['amount'], `De 1 a ${max} yemas por persona.`)
+					issue(['amount'], `De 1 a ${max} ${coinWord()} por persona.`)
 			}
 			const last = isoDay(limits.grantMaxDaysAhead)
 			if (v.deliverOn && (v.deliverOn < isoDay() || v.deliverOn > last))

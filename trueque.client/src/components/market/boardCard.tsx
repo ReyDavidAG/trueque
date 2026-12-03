@@ -5,6 +5,7 @@ import { Coin } from '@/components/ui/art'
 import { Cover } from '@/components/ui/cover'
 import { ROUTES } from '@/constants/routes'
 import type { Product } from '@/types/productType'
+import { coinWord } from '@/utils/coin'
 import { stagger } from '@/utils/stagger'
 
 import { Reach } from './reach'
@@ -48,7 +49,7 @@ export const BoardCard = memo(function BoardCard({
 					<span className='bcard__price'>
 						<Coin className='bcard__coin' />
 						<b className='num'>{product.price}</b>
-						<small>{product.price === 1 ? 'yema' : 'yemas'}</small>
+						<small>{coinWord(product.price)}</small>
 					</span>
 					{link && <Reach product={product} balance={balance} />}
 				</div>

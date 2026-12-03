@@ -1,28 +1,58 @@
 import { Link } from 'react-router'
 
 import { Coin } from '@/components/ui/art'
-import { Icon } from '@/components/ui/icon'
-import { LotsSection } from '@/components/wallet/lotsSection'
-import { RulesBoard } from '@/components/wallet/rulesBoard'
+import { Icon, type IconName } from '@/components/ui/icon'
 import { ROUTES } from '@/constants/routes'
-import { CHISPA_URL } from '@/constants/stall'
 import { useConfig } from '@/hooks/config/useConfig'
 import { useLiveProducts } from '@/hooks/market/useMarket'
-import { useLots, useRules } from '@/hooks/wallet/useWallet'
 import { cacaos, formatMoney } from '@/utils/cacaos'
+import {
+	capitalize,
+	coinA,
+	coinAgree,
+	coinIntro,
+	coinThe,
+	coinWord,
+} from '@/utils/coin'
 import { stagger } from '@/utils/stagger'
 
-const FAIR = [
+const facts = (value: number, months: number): [IconName, string, string][] => [
 	[
-		'Lo grande lo decide una persona',
-		'Las yemas grandes llegan cuando el comité selecciona o se implementa una chispa, no por mandar muchas.',
+		'coins',
+		`≈ ${formatMoney(value)}`,
+		`Es lo que vale ${coinA()} al ${coinAgree('cambiarla')} en la tienda.`,
 	],
-	['Topes al mes', 'Mandar diez chispas iguales no paga diez veces.'],
 	[
+		'clock',
+		`${months} meses`,
+		`Cada ${coinWord(1)} dura eso desde el día que ${coinAgree('la')} ganas; ${coinAgree('las')} más ${coinAgree('viejas')} se usan primero.`,
+	],
+	[
+		'spark',
+		'Con tus ideas',
+		'Ganas cuando tu idea pasa a revisión, llega a la feria o se implementa.',
+	],
+	[
+		'store',
+		'En la tienda',
+		`${coinAgree('Las')} cambias por productos de las empresas del grupo y te llevas un cupón.`,
+	],
+]
+
+const fair = (): [IconName, string, string][] => [
+	[
+		'users',
+		'Lo grande lo decide una persona',
+		`${capitalize(coinThe())} grandes llegan cuando el comité selecciona o se implementa una idea, no por mandar muchas.`,
+	],
+	['shield', 'Topes al mes', 'Mandar diez ideas iguales no paga diez veces.'],
+	[
+		'building',
 		'Paga quien ofrece',
 		'Cada empresa cubre, con su presupuesto, lo que su anaquel entrega. Nadie paga premios de otra.',
 	],
 	[
+		'scale',
 		'Precios parejos',
 		'RH revisa que un mismo producto cueste igual en todas las empresas.',
 	],
@@ -31,10 +61,9 @@ const FAIR = [
 const MONTHLY = 15
 
 export default function EarnPage() {
-	const rules = useRules()
 	const { data: config } = useConfig()
 	const cacaoValue = config?.cacaoValue ?? 5
-	const lots = useLots()
+	const months = config?.lotMonths ?? 12
 	const { live } = useLiveProducts()
 	const examples = [...live]
 		.sort((a, b) => a.price - b.price)
@@ -45,78 +74,81 @@ export default function EarnPage() {
 
 	return (
 		<div className='wrap'>
-			<header className='page-head earn-head'>
-				<h1 className='h1'>Cómo gano yemas</h1>
-				<p className='lede'>
-					La yema es lo que vale del huevo. Aquí la ganas cuando ayudas a
-					resolver un problema de la operación.
-				</p>
-				<a
-					className='chispa-link earn-retos'
-					href={CHISPA_URL}
-					target='_blank'
-					rel='noopener'>
-					<Icon name='spark' />
-					<span>
-						<b>Ve los retos abiertos en Chispa</b>
-						Cada idea que mandas es tu primera yema.
-					</span>
-					<Icon name='arrowRight' />
-				</a>
-			</header>
-			<div className='earn-split'>
-				<RulesBoard
-					rules={(rules.data ?? []).filter(r => r.isActive)}
-					cacaoValue={cacaoValue}
-				/>
-				<div className='earn-side'>
-					<aside className='math-card'>
-						<span className='math-card__coin' aria-hidden='true'>
+			<div className='earn-top'>
+				<header className='page-head earn-head'>
+					<h1 className='h1'>Cómo gano {coinWord()}</h1>
+					<p className='lede'>{coinIntro()}</p>
+				</header>
+				<aside className='idea-strip' aria-labelledby='idea-title'>
+					<div className='idea-strip__head'>
+						<span className='idea-strip__coin' aria-hidden='true'>
 							<Coin />
 						</span>
-						<h2 className='h4'>Para darte una idea</h2>
-						<p>
-							Una chispa al mes que pasa a revisión da unos{' '}
-							<b>{cacaos(MONTHLY)}</b> (≈ {formatMoney(MONTHLY * cacaoValue)}).
+						<h2 className='idea-strip__title' id='idea-title'>
+							Para darte una idea
+						</h2>
+						<p className='idea-strip__sum'>
+							1 idea al mes ≈ <b>{cacaos(MONTHLY)}</b> (≈{' '}
+							{formatMoney(MONTHLY * cacaoValue)})
 						</p>
-						<ul className='math-card__list' role='list'>
-							{examples.map(p => (
+					</div>
+					<ul className='idea-strip__list' role='list'>
+						{examples.map(p => {
+							const n = Math.max(1, Math.round(p.price / MONTHLY))
+							return (
 								<li key={p.id}>
-									<span>{p.name}</span>
-									<span className='num'>
-										≈ {Math.max(1, Math.round(p.price / MONTHLY))} meses
-									</span>
+									<b className='idea-strip__n'>
+										{n} <small>{n === 1 ? 'mes' : 'meses'}</small>
+									</b>
+									<span className='idea-strip__name'>{p.name}</span>
 								</li>
-							))}
-						</ul>
-						<p className='muted small'>
-							Una chispa que llega a la feria adelanta todo eso de golpe.
-						</p>
-						<a
-							className='btn btn--grana btn--block'
-							href={CHISPA_URL}
-							target='_blank'
-							rel='noopener'>
-							<Icon name='spark' />
-							Proponer una chispa
-							<Icon name='arrowRight' />
-						</a>
-						<Link className='btn btn--ghost btn--block' to={ROUTES.market}>
-							Ver la despensa
-						</Link>
-					</aside>
-				</div>
+							)
+						})}
+					</ul>
+					<Link className='idea-strip__link' to={ROUTES.market}>
+						Ver la tiendita
+						<Icon name='arrowRight' />
+					</Link>
+				</aside>
 			</div>
-			<LotsSection lots={lots.data ?? []} months={config?.lotMonths ?? 12} />
-			<section className='fair-line earn-fair' aria-labelledby='fair-title'>
-				<h2 className='h4 fair-line__title' id='fair-title'>
-					Para que sea parejo
-				</h2>
-				<ul className='fair' role='list'>
-					{FAIR.map(([t, d], i) => (
-						<li key={t} className='fair__note' style={stagger(i)}>
-							<b>{t}</b>
-							<span>{d}</span>
+			<section className='coin-guide' aria-labelledby='fair-title'>
+				<header className='coin-guide__head'>
+					<span className='coin-guide__coin' aria-hidden='true'>
+						<Coin />
+					</span>
+					<div>
+						<p className='kicker'>Conoce tu moneda</p>
+						<h2 className='h2' id='fair-title'>
+							Para que sea parejo
+						</h2>
+						<p className='coin-guide__lede'>
+							Todo lo que hay que saber de {coinThe()}: cuánto valen, cuánto
+							duran, cómo se ganan y en qué se usan.
+						</p>
+					</div>
+				</header>
+				<dl className='coin-guide__facts'>
+					{facts(cacaoValue, months).map(([icon, value, text], i) => (
+						<div key={icon} className='coin-fact' style={stagger(i)}>
+							<dt>
+								<Icon name={icon} />
+								{value}
+							</dt>
+							<dd>{text}</dd>
+						</div>
+					))}
+				</dl>
+				<h3 className='coin-guide__sub'>Las reglas del juego</h3>
+				<ul className='coin-guide__rules' role='list'>
+					{fair().map(([icon, title, text], i) => (
+						<li key={title} className='coin-rule' style={stagger(i + 4)}>
+							<span className='coin-rule__icon'>
+								<Icon name={icon} />
+							</span>
+							<span>
+								<b>{title}</b>
+								{text}
+							</span>
 						</li>
 					))}
 				</ul>

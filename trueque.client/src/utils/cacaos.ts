@@ -1,5 +1,7 @@
+import { coinWord } from './coin'
+
 export const cacaos = (n: number) =>
-	`${n.toLocaleString('es-MX')} ${n === 1 ? 'yema' : 'yemas'}`
+	`${n.toLocaleString('es-MX')} ${coinWord(n)}`
 
 export const formatMoney = (n: number) =>
 	n.toLocaleString('es-MX', {

@@ -1,4 +1,5 @@
 import { cacaos, formatMoney } from '@/utils/cacaos'
+import { coinTitle } from '@/utils/coin'
 import { plural } from '@/utils/plural'
 
 interface Props {
@@ -18,7 +19,7 @@ export function GiftTotals({ people, yemas, pesos, counting = false }: Props) {
 				</dd>
 			</div>
 			<div>
-				<dt>Yemas</dt>
+				<dt>{coinTitle()}</dt>
 				<dd className='num'>{counting ? '…' : cacaos(yemas)}</dd>
 			</div>
 			<div>

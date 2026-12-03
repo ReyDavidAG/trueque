@@ -1,5 +1,6 @@
 import type { GrantRecipient } from '@/types/grantType'
 import { cacaos } from '@/utils/cacaos'
+import { coinTitle } from '@/utils/coin'
 
 export function GiftRecipients({
 	recipients,
@@ -19,7 +20,7 @@ export function GiftRecipients({
 						<thead>
 							<tr>
 								<th scope='col'>Persona</th>
-								<th scope='col'>Yemas</th>
+								<th scope='col'>{coinTitle()}</th>
 								<th scope='col'>Estado</th>
 							</tr>
 						</thead>

@@ -6,6 +6,7 @@ import type { ProductForm } from '@/schemas/panel/product/product.schema'
 import type { CategoryInfo } from '@/types/productType'
 import { cacaos, formatMoney } from '@/utils/cacaos'
 import { cn } from '@/utils/cn'
+import { coinWord } from '@/utils/coin'
 
 function PriceHint({
 	category,
@@ -22,7 +23,7 @@ function PriceHint({
 		return (
 			<p className='muted'>
 				<Icon name='info' />
-				Pon el costo y te sugerimos un precio: 1 yema ={' '}
+				Pon el costo y te sugerimos un precio: 1 {coinWord(1)} ={' '}
 				{formatMoney(cacaoValue)}.
 			</p>
 		)
@@ -106,7 +107,7 @@ export function StepPrice({
 				/>
 				<TextField
 					id='p-price'
-					label='Precio en yemas'
+					label={`Precio en ${coinWord()}`}
 					hint={`Rango de ${category.name.toLowerCase()}: de ${category.priceMin} a ${category.priceMax} yemas.`}
 					error={e.price?.message}
 					className='num'

@@ -29,6 +29,7 @@ import type {
 	GrantRecipient,
 	GrantScopes,
 } from '@/types/grantType'
+import { coinWord } from '@/utils/coin'
 
 const EDITABLE = new Set(['draft', 'rejected'])
 
@@ -128,7 +129,7 @@ function GiftForm({
 				Regalos
 			</Link>
 			<header className='page-head'>
-				<p className='kicker'>Regalo de yemas</p>
+				<p className='kicker'>Regalo de {coinWord()}</p>
 				<h1 className='h1'>
 					{grant ? `Editar ${grant.folio}` : 'Armar un regalo'}
 				</h1>

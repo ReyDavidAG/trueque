@@ -10,6 +10,7 @@ import {
 	type NewCategoryForm as Values,
 	newCategorySchema,
 } from '@/schemas/settings/settings.schema'
+import { coinWord } from '@/utils/coin'
 
 interface Props {
 	nextPosition: number
@@ -63,7 +64,7 @@ export function NewCategoryForm({ nextPosition, onDone }: Props) {
 				<TextField
 					id='nc-name'
 					label='Nombre'
-					hint='Como se verá en los chips de la despensa.'
+					hint='Como se verá en los chips de la tiendita.'
 					error={e.name?.message}
 					maxLength={40}
 					register={register('name')}
@@ -82,7 +83,7 @@ export function NewCategoryForm({ nextPosition, onDone }: Props) {
 				<TextField
 					id='nc-min'
 					label='Mínimo'
-					hint='yemas'
+					hint={coinWord()}
 					error={e.min?.message}
 					className='num'
 					inputMode='numeric'
@@ -91,7 +92,7 @@ export function NewCategoryForm({ nextPosition, onDone }: Props) {
 				<TextField
 					id='nc-max'
 					label='Máximo'
-					hint='yemas'
+					hint={coinWord()}
 					error={e.max?.message}
 					className='num'
 					inputMode='numeric'

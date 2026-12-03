@@ -5,12 +5,13 @@ import { navItems } from '@/components/layout/navItems'
 import { RouteFade } from '@/components/layout/routeFade'
 import { TabBar } from '@/components/layout/tabBar'
 import { TopBar } from '@/components/layout/topBar'
-import { Icon } from '@/components/ui/icon'
+import { useCoin } from '@/context/coin/coinContext'
 import { useRequiredSession } from '@/hooks/auth/useSession'
 import LoadingPage from '@/pages/core/loading/loadingPage'
 
 export default function ProtectedLayout() {
 	const session = useRequiredSession()
+	const coin = useCoin()
 	const canApprove = Boolean(session.canApproveGrants)
 	const items = useMemo(
 		() => navItems(session.role, canApprove),

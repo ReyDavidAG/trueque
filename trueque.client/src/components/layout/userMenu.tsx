@@ -9,6 +9,9 @@ import { ROLE_NAMES } from '@/constants/stall'
 import { useRequiredSession, useSession } from '@/hooks/auth/useSession'
 import { initials } from '@/utils/initials'
 
+import { CoinOptions } from './coinOptions'
+import { ThemeOptions } from './themeMenu'
+
 export function UserMenu() {
 	const session = useRequiredSession()
 	const { signOut } = useSession()

@@ -6,6 +6,7 @@ import type { LayerDragHandlers } from '@/hooks/panel/useLayerDrag'
 import type { ProductForm } from '@/schemas/panel/product/product.schema'
 import type { Layer } from '@/utils/artRecipe'
 import { cn } from '@/utils/cn'
+import { coinWord } from '@/utils/coin'
 import { layerLabel } from '@/utils/layerLabel'
 
 interface LookPreviewProps {
@@ -61,7 +62,7 @@ export function LookPreview({
 							<span className='bcard__price'>
 								<Coin className='bcard__coin' />
 								<b className='num'>{price > 0 ? price : '—'}</b>
-								<small>{price === 1 ? 'yema' : 'yemas'}</small>
+								<small>{coinWord(price)}</small>
 							</span>
 						</div>
 					</div>

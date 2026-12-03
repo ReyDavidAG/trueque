@@ -22,7 +22,7 @@ export default function GiftsPage() {
 	return (
 		<div className='wrap narrow-wide'>
 			<header className='page-head'>
-				<p className='kicker'>Regalos de yemas</p>
+				<p className='kicker'>Regalos de {coinWord()}</p>
 				<h1 className='h1'>Regalos</h1>
 				<p className='lede'>
 					RH los arma, otra persona los autoriza y la base los entrega en la

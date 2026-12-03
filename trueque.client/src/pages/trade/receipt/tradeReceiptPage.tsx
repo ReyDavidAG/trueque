@@ -9,6 +9,7 @@ import { useBalance, useReceipt } from '@/hooks/wallet/useWallet'
 import LoadingPage from '@/pages/core/loading/loadingPage'
 import NotFoundPage from '@/pages/core/not_found/notFoundPage'
 import { cacaos } from '@/utils/cacaos'
+import { coinWord } from '@/utils/coin'
 import { shortDate } from '@/utils/dates'
 
 export default function TradeReceiptPage() {
@@ -60,7 +61,7 @@ export default function TradeReceiptPage() {
 					</div>
 					{r.used.length > 0 && (
 						<details className='receipt__lots'>
-							<summary>Qué yemas se usaron</summary>
+							<summary>Qué {coinWord()} se usaron</summary>
 							<ul role='list'>
 								{r.used.map(u => (
 									<li key={`${u.sourceRef}-${u.expiresOn}`}>

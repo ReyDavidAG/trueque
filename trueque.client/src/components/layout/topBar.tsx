@@ -3,10 +3,12 @@ import { Link, NavLink } from 'react-router'
 import { Coin, Wordmark } from '@/components/ui/art'
 import { ROUTES } from '@/constants/routes'
 import { useBalance } from '@/hooks/wallet/useWallet'
+import { cacaos } from '@/utils/cacaos'
+import { coinWord } from '@/utils/coin'
 
 import type { NavItem } from './navItems'
 import { NotificationsBell } from './notificationsBell'
-import { SquishEgg } from './squishEgg'
+import { SquishShop } from './squishShop'
 import { ThemeMenu } from './themeMenu'
 import { UserMenu } from './userMenu'
 
@@ -38,10 +40,10 @@ export function TopBar({ items }: { items: NavItem[] }) {
 					<Link
 						className='purse-chip'
 						to={ROUTES.wallet}
-						aria-label={`Tienes ${balance} yemas`}>
+						aria-label={`Tienes ${cacaos(balance)}`}>
 						<Coin className='purse-chip__bean' />
 						<b className='num'>{balance}</b>
-						<span className='purse-chip__unit'>yemas</span>
+						<span className='purse-chip__unit'>{coinWord(balance)}</span>
 					</Link>
 					<UserMenu />
 				</div>
