@@ -1,21 +1,23 @@
 import { useRef, useState } from 'react'
 
 import { BoardCard } from '@/components/market/boardCard'
-import { CompanyFilter } from '@/components/market/companyFilter'
-import { Explainer } from '@/components/market/explainer'
 import { Pager } from '@/components/market/pager'
-import { PurseCard } from '@/components/market/purseCard'
-import { ResultsBar } from '@/components/market/resultsBar'
-import { DemoNote, EmptyState, ErrorState } from '@/components/ui/stateViews'
+import { ShelfBar } from '@/components/market/shelfBar'
+import { Icon } from '@/components/ui/icon'
+import { EmptyState, ErrorState } from '@/components/ui/stateViews'
+import { ALL_CATEGORIES as ALL } from '@/constants/stall'
 import { useCovers } from '@/hooks/market/useImages'
 import { useShelf } from '@/hooks/market/useShelf'
 import { prefersReducedMotion } from '@/utils/reducedMotion'
 
-const PAGE_SIZE = 16
+const PAGE_SIZE = 24
+
+const count = (n: number) => (n === 1 ? '1 producto' : `${n} productos`)
+const reachable = (n: number) => (n === 1 ? '1 te alcanza' : `${n} te alcanzan`)
 
 function BoardSkeletons() {
 	return (
-		<div className='bgrid' aria-busy='true' aria-label='Cargando la despensa'>
+		<div className='bgrid' aria-busy='true' aria-label='Cargando la tiendita'>
 			{Array.from({ length: 8 }, (_, i) => (
 				<div key={i} className='bcard bcard--ghost' style={{ '--i': i }}>
 					<div className='ghost ghost--art' />
@@ -33,7 +35,7 @@ export default function MarketPage() {
 	const [paging, setPaging] = useState({ key: '', page: 0 })
 	const top = useRef<HTMLElement>(null)
 	const covers = useCovers(products.live)
-	const filterKey = `${shelf.company}|${shelf.category}|${shelf.affordable}|${shelf.sort}`
+	const filterKey = `${shelf.company}|${shelf.category}|${shelf.query}|${shelf.affordable}|${shelf.sort}`
 	const page = paging.key === filterKey ? paging.page : 0
 	const pages = Math.ceil(shown.length / PAGE_SIZE)
 	const current = Math.min(page, Math.max(0, pages - 1))
@@ -84,54 +86,47 @@ export default function MarketPage() {
 			title={
 				products.live.length
 					? 'Nada por aquí con esos filtros'
-					: 'La despensa todavía no abre'
+					: 'La tiendita todavía no abre'
 			}
 			body={
 				products.live.length
-					? 'Quita "sólo lo que me alcanza" o elige otra empresa para ver más.'
+					? 'Prueba con otra búsqueda o quita los filtros para ver más.'
 					: 'Tu empresa aún no publica productos. Vuelve pronto.'
 			}
 			onAngry={products.live.length ? shelf.reset : undefined}
 		/>
 	)
 
+	const filtered =
+		shelf.company !== ALL ||
+		shelf.category !== ALL ||
+		shelf.affordable ||
+		shelf.query !== ''
+
 	return (
 		<div className='wrap wrap--wide'>
-			<div className='shelf'>
-				<aside className='shelf__side' aria-label='Tus yemas y filtros'>
-					<PurseCard />
-					<CompanyFilter
-						options={shelf.options}
-						value={shelf.company}
-						onChange={shelf.setCompany}
-					/>
-					<Explainer products={products.live} />
-				</aside>
-				<section
-					ref={top}
-					className='shelf__main'
-					aria-labelledby='board-title'>
-					<header className='shelf__head'>
-						<p className='kicker'>La despensa</p>
-						<h1 className='shelf__title' id='board-title'>
-							Lo que propones, llega a tu mesa.
-						</h1>
-					</header>
-					<ResultsBar
-						category={shelf.category}
-						options={shelf.categories}
-						total={shown.length}
-						fits={shelf.fits}
-						affordable={shelf.affordable}
-						sort={shelf.sort}
-						onCategory={shelf.setCategory}
-						onAffordable={shelf.setAffordable}
-						onSort={shelf.toggleSort}
-					/>
-					{grid}
-					<DemoNote>Productos, precios y existencias de prueba.</DemoNote>
-				</section>
-			</div>
+			<section ref={top} className='shelf' aria-labelledby='board-title'>
+				<h1 className='sr-only' id='board-title'>
+					La tienda
+				</h1>
+				<ShelfBar shelf={shelf} />
+				{!products.isLoading && !products.error && (
+					<p className='shelf__count' role='status'>
+						<b>{count(shown.length)}</b>
+						<span> · {reachable(shelf.fits)}</span>
+						{filtered && (
+							<button
+								type='button'
+								className='shelf__clear'
+								onClick={shelf.reset}>
+								<Icon name='x' />
+								Quitar filtros
+							</button>
+						)}
+					</p>
+				)}
+				{grid}
+			</section>
 		</div>
 	)
 }

@@ -23,7 +23,7 @@ export function Pager({ page, pages, total, size, onPage }: Props) {
 	const from = page * size + 1
 	const to = Math.min(total, from + size - 1)
 	return (
-		<nav className='pager' aria-label='Páginas de la despensa'>
+		<nav className='pager' aria-label='Páginas de la tiendita'>
 			<p className='pager__count muted' aria-live='polite'>
 				Productos <b className='num'>{from}</b>–<b className='num'>{to}</b> de{' '}
 				<b className='num'>{total}</b>

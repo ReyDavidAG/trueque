@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
-import type { CompanyOption } from '@/components/market/companyFilter'
-import type { CategoryOption, PriceSort } from '@/components/market/resultsBar'
 import { ALL_CATEGORIES as ALL } from '@/constants/stall'
 import {
 	useCategories,
@@ -11,6 +9,23 @@ import {
 } from '@/hooks/market/useMarket'
 import { useBalance } from '@/hooks/wallet/useWallet'
 import type { CategoryInfo, Product } from '@/types/productType'
+import { normalizeText } from '@/utils/normalizeText'
+
+export type PriceSort = 'asc' | 'desc'
+
+export interface CategoryOption {
+	id: string
+	label: string
+	count: number
+}
+
+export interface CompanyOption {
+	id: string
+	name: string
+	count: number
+	art: string | null
+	stall: string
+}
 
 export function useCategoryOptions(
 	live: Product[],
@@ -63,7 +78,7 @@ function companyOptions(
 
 function setParam(prev: URLSearchParams, key: string, value: string) {
 	const next = new URLSearchParams(prev)
-	if (value === ALL) next.delete(key)
+	if (value === ALL || !value) next.delete(key)
 	else next.set(key, value)
 	return next
 }
@@ -76,6 +91,7 @@ export function useShelf() {
 	const balance = useBalance().data?.balance ?? 0
 	const names = useCompanyMap()
 	const company = params.get('company') ?? ALL
+	const query = params.get('q') ?? ''
 
 	const options = useMemo(
 		() => companyOptions(products.live, names),
@@ -94,11 +110,18 @@ export function useShelf() {
 
 	const shown = useMemo(() => {
 		const dir = sort === 'desc' ? -1 : 1
+		const q = normalizeText(query.trim())
+		const hit = (p: Product) =>
+			!q ||
+			normalizeText(
+				`${p.name} ${p.blurb} ${names.get(p.companyId)?.name ?? ''}`
+			).includes(q)
 		return ofCompany
 			.filter(p => category === ALL || p.category === category)
+			.filter(hit)
 			.filter(p => !affordable || fitsIn(balance)(p))
 			.sort((a, b) => dir * (a.price - b.price))
-	}, [ofCompany, category, affordable, balance, sort])
+	}, [ofCompany, category, affordable, balance, sort, query, names])
 
 	const update = (key: string, value: string) =>
 		setParams(prev => setParam(prev, key, value), { preventScrollReset: true })
@@ -111,12 +134,18 @@ export function useShelf() {
 		company,
 		category,
 		categories,
+		query,
 		affordable,
 		sort,
 		shown,
 		fits: shown.filter(fitsIn(balance)).length,
 		setCompany: (id: string) => update('company', id),
 		setCategory: (c: string) => update('type', c),
+		setQuery: (q: string) =>
+			setParams(prev => setParam(prev, 'q', q), {
+				replace: true,
+				preventScrollReset: true,
+			}),
 		setAffordable,
 		toggleSort: () => setSort(s => (s === 'asc' ? 'desc' : 'asc')),
 		reset: () => {

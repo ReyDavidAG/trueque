@@ -22,6 +22,8 @@ interface ComboboxProps {
 	label?: string
 	describedBy?: string
 	variant?: 'field' | 'pill'
+	prefix?: string
+	searchable?: boolean
 }
 
 export function Combobox({
@@ -37,6 +39,8 @@ export function Combobox({
 	label,
 	describedBy,
 	variant = 'field',
+	prefix,
+	searchable = true,
 }: ComboboxProps) {
 	const {
 		selected,
@@ -53,6 +57,7 @@ export function Combobox({
 		setActive,
 		commit,
 	} = useCombobox({ options, value, clearLabel, onChange })
+	const activeId = filtered[active] ? `${listId}-${active}` : undefined
 
 	return (
 		<Popover.Root open={open} onOpenChange={toggle}>
@@ -70,6 +75,7 @@ export function Combobox({
 					aria-describedby={describedBy}
 					className={cn('combo', variant === 'pill' && 'combo--pill')}>
 					<span className='combo__value'>
+						{prefix && <span className='combo__prefix'>{prefix}</span>}
 						{selected?.leading}
 						<span className={cn('combo__label', !selected && 'is-placeholder')}>
 							{selected?.label ?? placeholder}
@@ -87,35 +93,42 @@ export function Combobox({
 					sideOffset={6}
 					collisionPadding={12}
 					className='combo-pop'
-					style={{ width: 'max(var(--radix-popover-trigger-width), 240px)' }}
+					style={{
+						width: searchable
+							? 'max(var(--radix-popover-trigger-width), 240px)'
+							: 'max(var(--radix-popover-trigger-width), 180px)',
+					}}
 					onOpenAutoFocus={e => {
 						e.preventDefault()
-						inputRef.current?.focus()
+						if (searchable) inputRef.current?.focus()
+						else listRef.current?.focus()
 					}}>
-					<div className='combo-pop__search'>
-						<Icon name='search' />
-						<input
-							ref={inputRef}
-							role='combobox'
-							aria-expanded='true'
-							aria-controls={listId}
-							aria-activedescendant={
-								filtered[active] ? `${listId}-${active}` : undefined
-							}
-							aria-autocomplete='list'
-							aria-label={searchPlaceholder}
-							value={query}
-							placeholder={searchPlaceholder}
-							onChange={e => search(e.target.value)}
-							onKeyDown={onKeyDown}
-						/>
-					</div>
+					{searchable && (
+						<div className='combo-pop__search'>
+							<Icon name='search' />
+							<input
+								ref={inputRef}
+								role='combobox'
+								aria-expanded='true'
+								aria-controls={listId}
+								aria-activedescendant={activeId}
+								aria-autocomplete='list'
+								aria-label={searchPlaceholder}
+								value={query}
+								placeholder={searchPlaceholder}
+								onChange={e => search(e.target.value)}
+								onKeyDown={onKeyDown}
+							/>
+						</div>
+					)}
 					<ComboboxList
 						listRef={listRef}
 						listId={listId}
 						options={filtered}
 						active={active}
 						value={value}
+						label={searchable ? undefined : label}
+						focusable={searchable ? undefined : { activeId, onKeyDown }}
 						onHover={setActive}
 						onPick={commit}
 					/>

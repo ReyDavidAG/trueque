@@ -118,6 +118,9 @@
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }
+.combo-pop__list:focus {
+	outline: none;
+}
 .combo-pop__empty {
 	padding: 20px 12px;
 	text-align: center;
@@ -161,7 +164,7 @@
 	white-space: nowrap;
 }
 .combo-opt__check {
-	color: var(--color-grana);
+	color: var(--color-tinta-text);
 	stroke-width: 2.6;
 }
 .combo-opt .icon:first-child:not(.combo-opt__check) {
