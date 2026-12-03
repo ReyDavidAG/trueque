@@ -1,12 +1,12 @@
 import * as THREE from 'three'
 
-import { coinSprite } from '@/components/ui/cacaoRain'
 import { TOUR_TICKET } from '@/constants/scene/tourScene'
+import { coinSprite } from '@/utils/coin'
 import { notchedTicketShape } from '@/utils/three/shapes'
 import type { Stage } from '@/utils/three/stage'
 
 function drawTicketFace(stage: Stage) {
-	const { cssVar, css } = stage
+	const { cssVar } = stage
 	const face = document.createElement('canvas')
 	face.width = 340
 	face.height = 190
@@ -29,12 +29,12 @@ function drawTicketFace(stage: Stage) {
 	g.fillText('YEM-', 120, 82)
 	g.fillRect(120, 108, 180, 12)
 	g.fillRect(120, 132, 120, 12)
-	g.drawImage(coinSprite(64, css), 14, 63, 64, 64)
+	g.drawImage(coinSprite(64), 14, 63, 64, 64)
 	return face
 }
 
 export function createTourKit(stage: Stage) {
-	const { keep, color, css } = stage
+	const { keep, color } = stage
 	const toon = (name: string) =>
 		keep(new THREE.MeshToonMaterial({ color: color(name) }))
 	const hull = keep(
@@ -66,7 +66,7 @@ export function createTourKit(stage: Stage) {
 		return object
 	}
 
-	const coinTexture = keep(new THREE.CanvasTexture(coinSprite(256, css)))
+	const coinTexture = keep(new THREE.CanvasTexture(coinSprite(256)))
 	coinTexture.colorSpace = THREE.SRGBColorSpace
 	const coinFace = keep(
 		new THREE.MeshToonMaterial({ map: coinTexture, transparent: true })

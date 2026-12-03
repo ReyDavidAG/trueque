@@ -4,40 +4,21 @@ import { easeInOut } from '@/utils/three/easing'
 
 import type { TourKit, TourModel } from './tourKit'
 
-const EGG_STEPS = 48
-const EGG_SEGMENTS = 64
-const EGG_HALF_HEIGHT = 0.87
-const EGG_CENTER = 0.07
-const EGG_RADIUS = 0.6
-const EGG_TAPER = 0.12
+const ORBIT_COINS = 3
 
-const eggProfile = () =>
-	Array.from({ length: EGG_STEPS + 1 }, (_, i) => {
-		const a = (i / EGG_STEPS) * Math.PI
-		const radius = Math.sin(a) * EGG_RADIUS * (1 + EGG_TAPER * Math.cos(a))
-		return new THREE.Vector2(
-			Math.max(0, radius),
-			EGG_CENTER - Math.cos(a) * EGG_HALF_HEIGHT
-		)
-	})
-
-export function earnModel({ outlined, toon, coin }: TourKit): TourModel {
+export function earnModel({ coin }: TourKit): TourModel {
 	const group = new THREE.Group()
-	const egg = outlined(
-		new THREE.LatheGeometry(eggProfile(), EGG_SEGMENTS),
-		toon('--color-cascara')
-	)
-	group.add(egg)
-	const coins = [0, 1, 2].map(() => coin(0.26))
+	const center = coin(0.62)
+	group.add(center)
+	const coins = Array.from({ length: ORBIT_COINS }, () => coin(0.36))
 	group.add(...coins)
 	return {
 		group,
 		update: t => {
-			egg.rotation.z = Math.sin(t * 2.4) * 0.12
-			egg.position.y = Math.abs(Math.sin(t * 2.4)) * 0.08
-			egg.scale.setScalar(1 + Math.sin(t * 3) * 0.03)
+			center.rotation.y = t * 1.8
+			center.position.y = Math.sin(t * 2.4) * 0.08
 			coins.forEach((c, i) => {
-				const angle = t * 1.4 + (i * Math.PI * 2) / 3
+				const angle = t * 1.4 + (i * Math.PI * 2) / ORBIT_COINS
 				c.position.set(
 					Math.cos(angle) * 1.35,
 					Math.sin(angle * 2) * 0.25,
