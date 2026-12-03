@@ -8,8 +8,8 @@ import { useSetProductStatus } from '@/hooks/panel/usePanel'
 import type { ProductStatus } from '@/types/productType'
 
 const STATUS_TOAST: Partial<Record<ProductStatus, string>> = {
-	paused: 'Pausado: ya no se ve en la despensa',
-	live: 'De vuelta en la despensa',
+	paused: 'Pausado: ya no se ve en la tiendita',
+	live: 'De vuelta en la tiendita',
 	retired: 'Retirado. Los cupones ya emitidos siguen valiendo',
 }
 
@@ -39,7 +39,7 @@ export function ProductRowActions({
 	if (confirming)
 		return (
 			<span className='row__confirm' role='group' aria-label='Confirmar retiro'>
-				¿Retirarlo de la despensa?
+				¿Retirarlo de la tiendita?
 				<button
 					className='btn btn--sm btn--grana'
 					type='button'

@@ -8,10 +8,10 @@ export default function RouteErrorPage() {
 				<div className='empty__art'>
 					<Art id='closed' />
 				</div>
-				<h1 className='h2'>Algo se nos cayó de la despensa</h1>
-				<p className='muted'>Recarga la página o vuelve a la despensa.</p>
+				<h1 className='h2'>Algo se nos cayó de la tiendita</h1>
+				<p className='muted'>Recarga la página o vuelve a la tienda.</p>
 				<a className='btn btn--grana' href={ROUTES.market}>
-					Volver a la despensa
+					Volver a la tienda
 				</a>
 			</div>
 		</div>

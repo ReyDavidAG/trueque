@@ -17,8 +17,8 @@ export function TopBar({ items }: { items: NavItem[] }) {
 		<header className='topbar'>
 			<div className='topbar__inner'>
 				<div className='topbar__brand'>
-					<SquishEgg />
-					<Link to={ROUTES.market} aria-label='La Despensa, la despensa'>
+					<SquishShop />
+					<Link to={ROUTES.market} aria-label='La tiendita, ir a la tienda'>
 						<Wordmark mark={null} />
 					</Link>
 				</div>

@@ -36,7 +36,7 @@ export function LookPreview({
 
 	return (
 		<aside className='wizard__preview' aria-label='Así se verá tu producto'>
-			<p className='kicker'>Así se verá en la despensa</p>
+			<p className='kicker'>Así se verá en la tiendita</p>
 			<article className='bcard wizard__card' data-stall={stall}>
 				<div className='bcard__link'>
 					<div className='bcard__pic'>

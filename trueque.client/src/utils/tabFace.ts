@@ -1,18 +1,18 @@
 import { ROUTES } from '@/constants/routes'
-import { eggFrame } from '@/utils/eggFavicon'
+import { coinWord } from '@/utils/coin'
 import { prefersReducedMotion } from '@/utils/reducedMotion'
+import { shopFrame } from '@/utils/shopMark'
 
-const BRAND = 'La Despensa'
+const BRAND = 'La tiendita'
 const FRAME_MS = 90
 const PERIOD_MS = 3200
 
 const PAGES: [RegExp, string][] = [
-	[/^\/$/, 'La despensa'],
+	[/^\/$/, 'La tienda'],
 	[/^\/products\//, 'Producto'],
 	[/^\/trade\//, 'Hacer trueque'],
 	[/^\/trades\//, 'Recibo'],
-	[new RegExp(`^${ROUTES.wallet}`), 'Mis yemas'],
-	[new RegExp(`^${ROUTES.coupons}`), 'Mis cupones'],
+	[new RegExp(`^${ROUTES.profile}`), 'Mi perfil'],
 	[new RegExp(`^${ROUTES.earn}`), 'Cómo gano'],
 	[new RegExp(`^${ROUTES.newProduct}`), 'Publicar producto'],
 	[/^\/panel\/edit\//, 'Editar producto'],
@@ -25,7 +25,7 @@ const PAGES: [RegExp, string][] = [
 
 export const pageTitle = (path: string) => {
 	const page = PAGES.find(([re]) => re.test(path))?.[1]
-	return page ? `${BRAND} · ${page}` : BRAND
+	return page ? `${BRAND} · ${page.replace('{coin}', coinWord())}` : BRAND
 }
 
 export function installTabFace(
@@ -44,7 +44,7 @@ export function installTabFace(
 	if (link && !prefersReducedMotion()) {
 		const start = performance.now()
 		const drawFrame = () => {
-			const frame = eggFrame((performance.now() - start) / PERIOD_MS)
+			const frame = shopFrame((performance.now() - start) / PERIOD_MS)
 			link.href = `data:image/svg+xml,${encodeURIComponent(frame)}`
 		}
 		const startSwing = () => {

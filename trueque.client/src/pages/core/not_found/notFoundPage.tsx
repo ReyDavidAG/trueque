@@ -16,7 +16,7 @@ export default function NotFoundPage() {
 					Puede que la liga esté incompleta o que el producto ya no se ofrezca.
 				</p>
 				<Link className='btn btn--grana' to={ROUTES.market}>
-					Volver a la despensa
+					Volver a la tienda
 				</Link>
 			</div>
 		</div>

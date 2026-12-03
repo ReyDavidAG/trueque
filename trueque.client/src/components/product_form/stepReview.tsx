@@ -73,7 +73,7 @@ export function StepReview({
 	return (
 		<div className='review-split'>
 			<div className='review-split__card'>
-				<p className='kicker'>Así se verá en la despensa</p>
+				<p className='kicker'>Así se verá en la tiendita</p>
 				<div className='bgrid review-split__bgrid'>
 					<BoardCard
 						product={preview}

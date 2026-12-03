@@ -42,7 +42,7 @@ export function Mark({ className = '' }: { className?: string }) {
 			aria-hidden='true'
 			focusable='false'
 			dangerouslySetInnerHTML={{
-				__html: `<path class="mark__string" d="M146 190L256 66l110 124"/><circle class="mark__nail" cx="256" cy="60" r="26"/><g transform="rotate(-6 256 330)"><rect class="mark__board" x="44" y="186" width="424" height="290" rx="46"/><g transform="translate(256 331) scale(.5) translate(-256 -256)">${EGG}</g></g>`,
+				__html: `<path class="mark__string" d="M146 190L256 66l110 124"/><circle class="mark__nail" cx="256" cy="60" r="26"/><g transform="rotate(-6 256 330)"><rect class="mark__board" x="44" y="186" width="424" height="290" rx="46"/><g transform="translate(256 331) scale(.5) translate(-256 -256)">${shopParts(SHOP_PAINT)}</g></g>`,
 			}}
 		/>
 	)
@@ -50,10 +50,10 @@ export function Mark({ className = '' }: { className?: string }) {
 
 export function Wordmark({ mark = <Mark /> }: { mark?: ReactNode }) {
 	return (
-		<span className='wordmark' role='img' aria-label='La Despensa'>
+		<span className='wordmark' role='img' aria-label='La tiendita'>
 			{mark}
 			<span aria-hidden='true'>
-				<small>La</small>Despensa
+				<small>La</small>tiendita
 			</span>
 		</span>
 	)

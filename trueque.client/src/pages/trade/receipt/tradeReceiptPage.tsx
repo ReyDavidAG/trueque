@@ -43,7 +43,7 @@ export default function TradeReceiptPage() {
 			<div className='receipt-split'>
 				<section className='receipt' aria-label='Recibo'>
 					<header className='receipt__head'>
-						<span className='receipt__brand'>La Despensa</span>
+						<span className='receipt__brand'>La tiendita</span>
 						<span className='num'>{r.orderFolio}</span>
 					</header>
 					<dl className='receipt__rows'>

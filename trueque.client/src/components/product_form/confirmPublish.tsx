@@ -98,7 +98,7 @@ export function ConfirmPublish({
 
 				<div className='confirm-pub__label'>
 					<div className='confirm-pub__label-head'>
-						<span>{editing ? 'Cambios' : 'Envío'} · La Despensa</span>
+						<span>{editing ? 'Cambios' : 'Envío'} · La tiendita</span>
 						<Icon name='box' />
 					</div>
 					<div className='confirm-pub__route'>
@@ -109,7 +109,7 @@ export function ConfirmPublish({
 						<Icon name='arrowRight' />
 						<span>
 							<small>Para</small>
-							<b>{editing ? 'La despensa' : 'RH corporativo'}</b>
+							<b>{editing ? 'La tiendita' : 'RH corporativo'}</b>
 						</span>
 					</div>
 					<div className='confirm-pub__grid'>

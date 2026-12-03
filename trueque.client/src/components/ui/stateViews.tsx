@@ -45,7 +45,7 @@ export function ErrorState({
 			<div className='empty__art'>
 				<Art id='closed' />
 			</div>
-			<p className='h3'>No pudimos abrir la despensa</p>
+			<p className='h3'>No pudimos abrir la tiendita</p>
 			<p className='muted'>
 				{message} Tus cacaos están a salvo: no se movió nada.
 			</p>
@@ -59,7 +59,7 @@ export function ErrorState({
 
 export function StallSkeletons({ count = 4 }: { count?: number }) {
 	return (
-		<div className='stalls' aria-busy='true' aria-label='Cargando la despensa'>
+		<div className='stalls' aria-busy='true' aria-label='Cargando la tiendita'>
 			{Array.from({ length: count }, (_, i) => (
 				<div key={i} className='stall stall--ghost' style={{ '--i': i }}>
 					<div className='ghost ghost--awning' />
@@ -69,14 +69,5 @@ export function StallSkeletons({ count = 4 }: { count?: number }) {
 				</div>
 			))}
 		</div>
-	)
-}
-
-export function DemoNote({ children }: { children: ReactNode }) {
-	return (
-		<p className='demo-note'>
-			<Icon name='info' />
-			<span>{children}</span>
-		</p>
 	)
 }

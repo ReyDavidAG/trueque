@@ -5,7 +5,6 @@ import { GrantsSection } from '@/components/settings/grantsSection'
 import { LocationsSection } from '@/components/settings/locationsSection'
 import { RulesSection } from '@/components/settings/rulesSection'
 import { ValueSection } from '@/components/settings/valueSection'
-import { DemoNote } from '@/components/ui/stateViews'
 import { useConfig } from '@/hooks/config/useConfig'
 import {
 	useCategories,
@@ -45,9 +44,9 @@ export default function SettingsPage() {
 		<div className='wrap narrow-wide'>
 			<header className='page-head'>
 				<p className='kicker'>RH corporativo</p>
-				<h1 className='h1'>Ajustes de La Despensa</h1>
+				<h1 className='h1'>Ajustes de La tiendita</h1>
 				<p className='lede'>
-					Las reglas de la despensa. Cada cambio aplica desde que lo guardas; lo
+					Las reglas de la tiendita. Cada cambio aplica desde que lo guardas; lo
 					ya ganado y los cupones emitidos no cambian.
 				</p>
 			</header>

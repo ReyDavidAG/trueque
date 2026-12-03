@@ -24,7 +24,7 @@ export function UserMenu() {
 	const leave = async () => {
 		setOpen(false)
 		await signOut()
-		toast('Saliste de La Despensa')
+		toast('Saliste de La tiendita')
 		navigate(ROUTES.signIn, { replace: true })
 	}
 

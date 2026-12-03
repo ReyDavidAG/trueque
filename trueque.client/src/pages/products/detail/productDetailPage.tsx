@@ -71,7 +71,7 @@ function ProductDetail({
 	return (
 		<div className='wrap wrap--wide'>
 			<nav className='crumbs' aria-label='Estás en'>
-				<Link to={ROUTES.market}>La despensa</Link>
+				<Link to={ROUTES.market}>La tiendita</Link>
 				<Icon name='chevronRight' />
 				<span>{company}</span>
 				<Icon name='chevronRight' />
