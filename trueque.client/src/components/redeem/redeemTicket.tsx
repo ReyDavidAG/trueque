@@ -1,5 +1,4 @@
 import { Art } from '@/components/ui/art'
-import { Hand } from '@/components/ui/hand'
 import type { CouponLookup } from '@/types/configType'
 import { cn } from '@/utils/cn'
 import { shortDate } from '@/utils/dates'
@@ -28,15 +27,6 @@ export function RedeemTicket({
 					Vale hasta {shortDate(c.validUntil)}
 				</span>
 			</div>
-			{torn && (
-				<>
-					<Hand className='rticket__hand is-left' />
-					<Hand className='rticket__hand is-right' />
-					<span className='rticket__thanks' role='status'>
-						¡Gracias por usar tu cupón!
-					</span>
-				</>
-			)}
 		</div>
 	)
 }

@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router'
 
 import { Ticket3d as Ticket } from '@/components/coupons/ticket3d'
 import { Icon } from '@/components/ui/icon'
-import { DemoNote } from '@/components/ui/stateViews'
 import { ROUTES } from '@/constants/routes'
 import { useRequiredSession } from '@/hooks/auth/useSession'
 import { useLocationMap } from '@/hooks/market/useMarket'
@@ -94,12 +93,9 @@ export default function TradeReceiptPage() {
 					Mis cupones
 				</Link>
 				<Link className='btn btn--grana' to={ROUTES.market}>
-					Volver a la despensa
+					Volver a la tienda
 				</Link>
 			</div>
-			<DemoNote>
-				Cupón de prueba: todavía no se emite en el sistema de cupones de RH.
-			</DemoNote>
 		</div>
 	)
 }
