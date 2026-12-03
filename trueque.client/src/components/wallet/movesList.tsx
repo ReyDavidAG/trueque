@@ -64,28 +64,27 @@ export function MovesList({ moves }: { moves: Movement[] }) {
 			{shown.length === 0 ? (
 				<p className='muted moves-empty'>No hay movimientos de este tipo.</p>
 			) : (
-				<ol key={filter} className='moves-grid' role='list'>
+				<ol key={filter} className='moves-list' role='list'>
 					{shown.slice(0, limit).map((move, i) => (
 						<li
 							key={move.id}
 							className={cn(
-								'move-tile animate-tile-in',
+								'moves-row animate-row-in',
 								move.amount < 0 && 'is-spend'
 							)}
 							style={stagger(i % PAGE)}>
-							<span className='move-tile__top'>
-								<span className='move-tile__icon' aria-hidden='true'>
-									<Icon name={MOVE_ICON[move.kind]} />
-								</span>
-								<b className='move-tile__n num'>
-									{move.amount > 0 ? '+' : '−'}
-									{Math.abs(move.amount)}
-								</b>
+							<span className='moves-row__icon' aria-hidden='true'>
+								<Icon name={MOVE_ICON[move.kind]} />
 							</span>
-							<span className='move-tile__text'>{move.label}</span>
-							<small className='move-tile__date'>
-								{shortDate(move.createdAt)}
-							</small>
+							<span className='moves-row__text'>
+								<b>{move.label}</b>
+								<small>{shortDate(move.createdAt)}</small>
+							</span>
+							<b className='moves-row__n num'>
+								{move.amount > 0 ? '+' : '−'}
+								{Math.abs(move.amount)}
+								<small>{coinWord(Math.abs(move.amount))}</small>
+							</b>
 						</li>
 					))}
 				</ol>
