@@ -1,0 +1,155 @@
+.stack {
+	display: grid;
+	gap: var(--space-lg);
+}
+.who__avatar.is-xs {
+	width: 30px;
+	height: 30px;
+	font-size: 0.8rem;
+	box-shadow: none;
+}
+.role-chip {
+	padding: 0 10px 0 4px;
+}
+.link-btn:disabled {
+	opacity: 0.5;
+	cursor: var(--cur-blocked);
+}
+.redeem {
+	border: 2px dashed var(--color-grana);
+	background: var(--color-estraza);
+}
+.redeem .h4 {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+	color: var(--color-grana);
+}
+.approval__body .input {
+	min-height: 40px;
+	font-size: var(--text-sm);
+}
+.empty .h2,
+.empty .h3 {
+	color: var(--color-cacao);
+}
+[data-sonner-toaster] [data-sonner-toast] {
+	font-family: var(--font-body);
+	font-weight: 600;
+	border-radius: var(--radius-md);
+	border: 0;
+	background: var(--color-ink);
+	color: var(--color-estraza);
+	box-shadow: var(--shadow-lift);
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='success'] {
+	box-shadow:
+		inset 4px 0 0 var(--color-nopal),
+		var(--shadow-lift);
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='error'] {
+	box-shadow:
+		inset 4px 0 0 var(--color-error),
+		var(--shadow-lift);
+}
+@media (max-width: 1199px) {
+	[data-sonner-toaster] {
+		bottom: calc(
+			var(--tabbar-h) + 12px + env(safe-area-inset-bottom)
+		) !important;
+	}
+}
+.card {
+	padding: var(--space-lg);
+	border-radius: var(--radius-lg);
+	background: var(--color-estraza);
+	box-shadow: var(--shadow-card);
+	display: grid;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+@media (pointer: coarse) {
+	.ticket3d__flip,
+	.ticket3d__steps,
+	.back-link,
+	.shelfbar__sort,
+	.btn--sm,
+	.input--sm,
+	.menu-item,
+	.receipt__lots summary,
+	.buybox__lots summary {
+		min-height: 44px;
+	}
+	.ticket3d__flip,
+	.ticket3d__steps,
+	.back-link,
+	.receipt__lots summary,
+	.buybox__lots summary {
+		display: inline-flex;
+		align-items: center;
+	}
+}
+.menu__head + .menu-item {
+	border-top: 0;
+}
+.topbar__actions .bell,
+.topbar__actions .theme-btn {
+	flex: none;
+}
+.role-chip__label {
+	max-width: 9rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.nest__tag span {
+	hyphens: auto;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
+}
+@media (max-width: 399px) {
+	.nest__tag span {
+		-webkit-line-clamp: 4;
+		line-clamp: 4;
+	}
+	.idea-strip {
+		transform: none;
+	}
+}
+@media (max-width: 899px) {
+	.role-chip__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+}
+@media (pointer: coarse) {
+	:root .input--sm {
+		min-height: 44px;
+	}
+	.crumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+:root[data-palette='dark'] .receipt__lots summary {
+	color: var(--color-anil-ink);
+}
+:root[data-palette='dark'] .ticket3d__stub-label {
+	color: var(--color-tinta-text);
+}
+@media (max-width: 339px) {
+	.nest__tag span {
+		-webkit-line-clamp: 5;
+		line-clamp: 5;
+	}
+}
+@media (max-width: 1199px) {
+	.redeem-panel {
+		scroll-margin-bottom: calc(var(--tabbar-h) + var(--space-md));
+	}
+}

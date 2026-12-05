@@ -1,0 +1,73 @@
+.topbar__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+	flex: none;
+}
+.topbar__brand .wordmark {
+	text-decoration: none;
+}
+.squish-shop {
+	--squash: 0;
+	--yolk: 0;
+	--shop-blue: var(--color-tinta);
+	display: grid;
+	place-items: end center;
+	width: 40px;
+	height: 40px;
+	flex: none;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: none;
+	color: var(--color-ink);
+	cursor: var(--cur-grab, grab);
+	touch-action: none;
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+}
+.squish-shop:active {
+	cursor: var(--cur-grabbing, grabbing);
+}
+.squish-shop:focus-visible {
+	outline: 3px solid var(--color-focus);
+	outline-offset: 2px;
+}
+.squish-shop svg {
+	width: 38px;
+	height: 38px;
+	overflow: visible;
+	transform: scale(
+		calc(1 + var(--squash) * 0.22),
+		calc(1 - var(--squash) * 0.28)
+	);
+	transform-origin: 50% 88%;
+}
+.squish-shop .shop__blue {
+	fill: var(--shop-blue);
+}
+.squish-shop .shop__white {
+	fill: var(--color-clara);
+}
+.squish-shop .shop__front {
+	fill: var(--color-anil-soft);
+}
+.squish-shop .shop__door {
+	fill: var(--color-maiz);
+}
+.squish-shop .shop__awning {
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+	transform: translateY(calc(var(--yolk) * -10px))
+		rotate(calc(var(--yolk) * 4deg));
+}
+:root[data-palette='dark'] .squish-shop {
+	--shop-blue: oklch(62% 0.14 252);
+	color: var(--color-clara);
+}
+:root[data-palette='dark'] .squish-shop .shop__front {
+	fill: oklch(38% 0.05 255);
+}
+:root[data-palette='neutral'] .squish-shop {
+	--shop-blue: oklch(39% 0.14 258);
+}

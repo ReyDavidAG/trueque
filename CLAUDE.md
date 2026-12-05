@@ -6,6 +6,8 @@ Guía para Claude Code en este repositorio. Es la fuente de verdad del proyecto;
 
 La tienda interna del grupo. Los colaboradores ganan **cacaos** (la moneda: en Mesoamérica el cacao fue moneda de verdad) cuando participan en la vida de la empresa, y los cambian por servicios y artículos que ofrecen las empresas del grupo. Cada trueque emite un **cupón** canjeable con código.
 
+En pantalla la app se llama **La tiendita** (antes La Despensa; ícono: tiendita con toldo, `utils/shopMark.ts`) y la moneda depende de la empresa; el repo y el código siguen como `trueque` y `cacaos`.
+
 Es parte de un ecosistema de tres apps que comparten base de datos y personas:
 
 | App | Repo | Qué hace |
@@ -28,15 +30,15 @@ Es una propuesta personal para presentar a la dirección. **No es un sistema ofi
 
 | Pantalla | Código | Qué es |
 |---|---|---|
-| Cacao(s) | `cacaos`, `ledger` | La moneda. Se gana por reglas y se gasta en trueques. |
+| Yema(s) | `cacaos`, `ledger` | La moneda. Se gana por reglas y se gasta en trueques. Cada empresa puede tener la suya (dona, grano…); Yema es la de origen. Los textos usan `coinWord`, `coinThe` y compañía de `utils/coin.ts`, nunca «yema» escrito a mano. |
 | Lote | `lot` | Cacaos ganados en un mismo movimiento; vencen juntos. |
-| El mercado | `products` | El catálogo. |
+| La tiendita | `products` | El catálogo. |
 | Puesto | `stall` (UI) | La tarjeta de un producto. |
 | Trueque | `order` | Cambiar cacaos por un producto. Folio `TRQ-0000`. |
 | Cupón | `coupon` | Lo que se canjea en el lugar de canje. Código `CAC-…`. |
 | Lugar de canje | `exchange_location` | Donde se entrega el producto o servicio. |
-| Mi jícara | `wallet` | Saldo y movimientos. |
-| Mi puesto | `panel` | Lo que una empresa ofrece y su presupuesto. |
+| Mis yemas | `wallet` | Saldo y movimientos. |
+| Mi anaquel | `panel` | Lo que una empresa ofrece y su presupuesto. |
 
 Estados del producto: `draft` · `pending` (espera a RH) · `live` · `paused` · `rejected` · `retired`.
 Estados del trueque: `issued` · `used` · `expired` · `cancelled` · `refunded`.
@@ -113,8 +115,9 @@ cd supabase/tests && npm install --ignore-scripts && npm run check
 
 - Móvil primero: 320, 375, 414, 768 y 1280 px sin desplazamiento horizontal.
 - Todo color y tipografía sale de los tokens. Nada de hex sueltos en componentes.
-- Tipografía: **Lilita One** (títulos, letra de rótulo), **Figtree** (texto), **IBM Plex Mono** (folios y cifras).
-- Piezas de identidad: el **puesto** con toldo, el **rótulo colgado** con el precio, la **moneda de cacao** (moneda café con la mazorca), el **recibo** dentado y el **boleto** troquelado.
+- Estilo "empaque": papel crema, cartón, cuadros **vichy**, azul San Juan (`--color-tinta`) y dorado yema (`--color-maiz`). Temas claro, oscuro y neutro (`data-palette`).
+- Tipografía: **Baloo 2** (títulos), **Nunito** (texto), **IBM Plex Mono** (folios y cifras).
+- Piezas de identidad: el **puesto** (tarjeta con franja vichy y ficha de color), la **etiqueta** crema con el precio, la **moneda de cacao** (borde azul, cara crema y mazorca dorada), el **recibo** dentado y el **boleto** troquelado.
 - Prohibido `<select>` nativo: combobox con búsqueda o chips.
 - Contraste AA, foco visible, animación sólo `transform`/`opacity` y apagada con `prefers-reduced-motion`.
 - Nada de métricas inventadas como reales: los datos de ejemplo se marcan como tales.

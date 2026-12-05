@@ -1,6 +1,7 @@
 import { Icon, type IconName } from '@/components/ui/icon'
-import type { DashboardData } from '@/types/config_type'
+import type { DashboardData } from '@/types/configType'
 import { formatMoney } from '@/utils/cacaos'
+import { coinAgree, coinTitle } from '@/utils/coin'
 import { stagger } from '@/utils/stagger'
 
 const fmt = (n: number) => n.toLocaleString('es-MX')
@@ -15,13 +16,13 @@ export function Kpis({
 	const items: [IconName, string, string, string][] = [
 		[
 			'spark',
-			'Cacaos dados',
+			`${coinTitle()} ${coinAgree('dadas')}`,
 			fmt(t.earned),
 			`${formatMoney(t.earned * cacaoValue)} en especie`,
 		],
 		[
 			'ticket',
-			'Cacaos cambiados',
+			`${coinTitle()} ${coinAgree('cambiadas')}`,
 			fmt(t.spent),
 			t.earned
 				? `${Math.round((t.spent / t.earned) * 100)}% de lo dado`

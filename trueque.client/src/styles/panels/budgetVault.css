@@ -1,0 +1,27 @@
+.budget__total {
+	font-size: var(--text-lg);
+	margin: var(--space-2xs) 0 var(--space-sm);
+}
+.budget__total b {
+	font-size: var(--text-2xl);
+	color: var(--color-cacao);
+}
+.budget__note {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin-top: var(--space-sm);
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+.budget__note .icon {
+	width: 16px;
+	height: 16px;
+}
+.budget__head .budget__toggle {
+	margin-left: auto;
+}
+.budget__hidden {
+	margin: 0;
+	color: var(--color-muted);
+}
