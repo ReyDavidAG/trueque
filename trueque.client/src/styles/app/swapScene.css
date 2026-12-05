@@ -1,0 +1,514 @@
+.swap {
+	--swap-ink: oklch(25% 0.05 262);
+	--swap-blue: oklch(39% 0.14 258);
+	--swap-light: oklch(99.6% 0.006 100);
+	--swap-slat: oklch(90% 0.02 80);
+	--swap-slat-2: oklch(96% 0.012 240);
+	--swap-gold: oklch(80% 0.155 78);
+	--swap-loop: 9.5s;
+	--swap-step: 0.475s;
+	--u: calc(100cqw / 780);
+	position: relative;
+	width: 100%;
+	max-width: 900px;
+	aspect-ratio: 780 / 330;
+	container-type: inline-size;
+	user-select: none;
+}
+.swap__art {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	overflow: visible;
+	pointer-events: none;
+}
+.swap__art text {
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	fill: var(--swap-ink);
+}
+.swap-shadow {
+	fill: var(--swap-ink);
+	opacity: 0.08;
+}
+.swap-post,
+.swap-slab,
+.swap-roof,
+.swap-shelf {
+	fill: var(--swap-blue);
+	stroke: var(--swap-ink);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+.swap-stripe {
+	fill: var(--swap-light);
+}
+.swap-ball {
+	fill: var(--swap-blue);
+	stroke: var(--swap-ink);
+	stroke-width: 2.5;
+}
+.swap-ball.is-light {
+	fill: var(--swap-light);
+}
+.swap-line {
+	fill: none;
+	stroke: var(--swap-ink);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+.swap-vichy-a {
+	fill: var(--swap-light);
+}
+.swap-vichy-b {
+	fill: oklch(59% 0.14 240);
+}
+.swap-slat-a {
+	fill: var(--swap-slat-2);
+}
+.swap-slat-b {
+	fill: var(--swap-slat);
+}
+.swap-good {
+	stroke: var(--swap-ink);
+	stroke-width: 3;
+	stroke-linejoin: round;
+	fill: none;
+}
+.swap-good.is-maiz {
+	fill: var(--swap-gold);
+}
+.swap-good.is-anil {
+	fill: oklch(59% 0.14 240);
+}
+.swap-good.is-grana {
+	fill: oklch(58% 0.2 27);
+}
+.swap-good.is-tinta {
+	fill: var(--swap-blue);
+}
+.swap-good.is-light {
+	fill: var(--swap-light);
+	stroke-width: 2;
+}
+.swap-plaque__card {
+	fill: var(--swap-light);
+	stroke: var(--swap-ink);
+	stroke-width: 3;
+}
+.swap-slot {
+	fill: var(--swap-ink);
+	animation: swap-ding var(--swap-loop) var(--ease-out) infinite;
+}
+.swap-ticket {
+	fill: var(--swap-light);
+	stroke: var(--swap-ink);
+	stroke-width: 2.5;
+	stroke-dasharray: 6 4;
+}
+.swap-tray__box {
+	fill: var(--swap-slat);
+	stroke: var(--swap-ink);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.swap-plaque {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	animation: swap-thunk var(--swap-loop) var(--ease-out) infinite;
+}
+
+.swap__coin,
+.swap__coupon,
+.swap__burst,
+.swap__glow {
+	position: absolute;
+	left: calc((var(--x) - 90) * var(--u));
+	top: calc((var(--y) - 60) * var(--u));
+	pointer-events: none;
+}
+.swap__coin {
+	width: calc(60 * var(--u));
+	height: calc(60 * var(--u));
+	margin: calc(-30 * var(--u)) 0 0 calc(-30 * var(--u));
+	animation: swap-hop var(--swap-loop) var(--ease-in-out) infinite;
+	animation-delay: calc(var(--k) * var(--swap-step));
+}
+.swap__coin .coin {
+	width: 100%;
+	height: 100%;
+	filter: drop-shadow(0 calc(3 * var(--u)) 0 oklch(25% 0.05 262 / 0.18));
+}
+.swap__burst {
+	width: calc(120 * var(--u));
+	height: calc(120 * var(--u));
+	translate: -50% -50%;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle, var(--swap-gold) 0 18%, transparent 19%),
+		repeating-conic-gradient(var(--swap-gold) 0 10deg, transparent 10deg 30deg);
+	-webkit-mask: radial-gradient(circle, black 30%, transparent 70%);
+	mask: radial-gradient(circle, black 30%, transparent 70%);
+	opacity: 0;
+	animation: swap-burst var(--swap-loop) var(--ease-out) infinite;
+	animation-delay: calc(var(--k) * var(--swap-step));
+}
+.swap__glow {
+	width: calc(360 * var(--u));
+	height: calc(360 * var(--u));
+	translate: -50% -50%;
+	border-radius: 50%;
+	background:
+		radial-gradient(
+			circle,
+			oklch(92% 0.12 90 / 0.95) 0 22%,
+			oklch(85% 0.15 82 / 0.45) 40%,
+			transparent 66%
+		),
+		repeating-conic-gradient(
+			oklch(88% 0.13 86 / 0.55) 0 8deg,
+			transparent 8deg 24deg
+		);
+	-webkit-mask: radial-gradient(circle, black 35%, transparent 68%);
+	mask: radial-gradient(circle, black 35%, transparent 68%);
+	opacity: 0;
+	animation: swap-glow var(--swap-loop) var(--ease-out) infinite;
+}
+.swap__coupon {
+	translate: -50% -50%;
+	opacity: 0;
+	animation: swap-coupon var(--swap-loop) var(--ease-out) infinite;
+}
+.swap-coupon {
+	--cut: calc(100% - 48 * var(--u));
+	--notch: calc(7 * var(--u));
+	position: relative;
+	display: grid;
+	grid-template-columns: calc(56 * var(--u)) minmax(0, 1fr) calc(48 * var(--u));
+	align-items: center;
+	width: calc(220 * var(--u));
+	height: calc(76 * var(--u));
+	overflow: hidden;
+	border-left: calc(6 * var(--u)) solid oklch(52% 0.11 50);
+	border-radius: calc(9 * var(--u));
+	background:
+		repeating-linear-gradient(
+			-45deg,
+			transparent 0 calc(5 * var(--u)),
+			oklch(90% 0.012 240 / 0.45) calc(5 * var(--u)) calc(6 * var(--u))
+		),
+		linear-gradient(
+			to left,
+			oklch(94% 0.025 240) calc(48 * var(--u)),
+			transparent calc(48 * var(--u))
+		),
+		var(--swap-light);
+	-webkit-mask:
+		radial-gradient(circle var(--notch) at var(--cut) 0, transparent 96%, black)
+			top / 100% 51% no-repeat,
+		radial-gradient(
+				circle var(--notch) at var(--cut) 100%,
+				transparent 96%,
+				black
+			)
+			bottom / 100% 51% no-repeat;
+	mask:
+		radial-gradient(circle var(--notch) at var(--cut) 0, transparent 96%, black)
+			top / 100% 51% no-repeat,
+		radial-gradient(
+				circle var(--notch) at var(--cut) 100%,
+				transparent 96%,
+				black
+			)
+			bottom / 100% 51% no-repeat;
+	color: var(--swap-ink);
+}
+.swap-coupon::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		105deg,
+		transparent 30%,
+		oklch(100% 0 0 / 0.85) 48%,
+		transparent 66%
+	);
+	transform: translateX(-120%);
+	animation: swap-shine var(--swap-loop) var(--ease-in-out) infinite;
+}
+.swap-coupon__art {
+	display: grid;
+	padding-left: calc(4 * var(--u));
+}
+.swap-coupon__art .art {
+	width: 100%;
+	height: auto;
+}
+.swap-coupon__body {
+	display: grid;
+	justify-items: start;
+	gap: calc(4 * var(--u));
+	padding-inline: calc(8 * var(--u));
+	min-width: 0;
+}
+.swap-coupon__pill {
+	padding: calc(2 * var(--u)) calc(8 * var(--u));
+	border-radius: 999px;
+	background: oklch(93% 0.06 150);
+	color: oklch(38% 0.1 150);
+	font-size: calc(10 * var(--u));
+	font-weight: 800;
+	line-height: 1.3;
+}
+.swap-coupon__body b {
+	font-family: var(--font-display);
+	font-size: calc(15 * var(--u));
+	line-height: 1.1;
+	white-space: nowrap;
+}
+.swap-coupon__stub {
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	gap: calc(4 * var(--u));
+	height: 100%;
+	border-left: calc(1.5 * var(--u)) dashed oklch(72% 0.04 245);
+	font-family: var(--font-display);
+	font-size: calc(7 * var(--u));
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: oklch(45% 0.12 250);
+}
+.swap-coupon__stub .num {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	font-family: var(--font-mono);
+	font-size: calc(9 * var(--u));
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: var(--swap-ink);
+}
+
+@keyframes swap-hop {
+	0%,
+	6% {
+		transform: none;
+		opacity: 1;
+	}
+	12% {
+		transform: translate(
+				calc(var(--dx) * 0.55 * var(--u)),
+				calc((var(--dy) - 170) * var(--u))
+			)
+			rotate(-200deg) scale(1.15);
+	}
+	18% {
+		transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u)))
+			rotate(-360deg) scale(0.8);
+		opacity: 1;
+	}
+	20% {
+		transform: translate(
+				calc(var(--dx) * var(--u)),
+				calc((var(--dy) + 4) * var(--u))
+			)
+			scale(1.3, 0.25);
+		opacity: 1;
+	}
+	22% {
+		transform: translate(
+				calc(var(--dx) * var(--u)),
+				calc((var(--dy) + 6) * var(--u))
+			)
+			scale(0, 0.1);
+		opacity: 0;
+	}
+	88% {
+		transform: scale(0.3);
+		opacity: 0;
+	}
+	95%,
+	100% {
+		transform: none;
+		opacity: 1;
+	}
+}
+@keyframes swap-burst {
+	0%,
+	17% {
+		transform: scale(0.2);
+		opacity: 0;
+	}
+	19% {
+		transform: scale(0.5);
+		opacity: 1;
+	}
+	26%,
+	100% {
+		transform: scale(1.5);
+		opacity: 0;
+	}
+}
+@keyframes swap-thunk {
+	0%,
+	17%,
+	22%,
+	27%,
+	32%,
+	100% {
+		transform: none;
+	}
+	19%,
+	24%,
+	29% {
+		transform: scale(1.14) rotate(-2deg);
+	}
+	20.5%,
+	25.5%,
+	30.5% {
+		transform: scale(0.96) rotate(1deg);
+	}
+}
+@keyframes swap-ding {
+	0%,
+	17% {
+		fill: var(--swap-ink);
+	}
+	19%,
+	36% {
+		fill: var(--swap-gold);
+	}
+	44%,
+	100% {
+		fill: var(--swap-ink);
+	}
+}
+@keyframes swap-coupon {
+	0%,
+	31% {
+		transform: translateY(calc(10 * var(--u))) scale(0.1);
+		opacity: 0;
+		filter: none;
+	}
+	33% {
+		transform: translateY(calc(-14 * var(--u))) scale(0.2);
+		opacity: 1;
+	}
+	42% {
+		transform: translate(calc(var(--px) * var(--u)), calc(var(--py) * var(--u)))
+			scale(1.42) rotate(2deg);
+		filter: drop-shadow(0 0 calc(16 * var(--u)) oklch(85% 0.16 85))
+			brightness(1.08);
+	}
+	46%,
+	58% {
+		transform: translate(calc(var(--px) * var(--u)), calc(var(--py) * var(--u)))
+			scale(1.3);
+		opacity: 1;
+		filter: drop-shadow(0 0 calc(12 * var(--u)) oklch(85% 0.16 85))
+			brightness(1.04);
+	}
+	66% {
+		transform: translate(
+				calc(var(--tx) * var(--u)),
+				calc((var(--ty) - 110) * var(--u))
+			)
+			scale(0.6) rotate(-14deg);
+		filter: drop-shadow(
+			0 calc(4 * var(--u)) calc(4 * var(--u)) oklch(25% 0.05 262 / 0.25)
+		);
+	}
+	71% {
+		transform: translate(calc(var(--tx) * var(--u)), calc(var(--ty) * var(--u)))
+			scale(0.52) rotate(-6deg);
+	}
+	74% {
+		transform: translate(
+				calc(var(--tx) * var(--u)),
+				calc((var(--ty) - 12) * var(--u))
+			)
+			scale(0.52) rotate(-9deg);
+	}
+	77%,
+	88% {
+		transform: translate(calc(var(--tx) * var(--u)), calc(var(--ty) * var(--u)))
+			scale(0.52) rotate(-8deg);
+		opacity: 1;
+		filter: drop-shadow(
+			0 calc(2 * var(--u)) calc(2 * var(--u)) oklch(25% 0.05 262 / 0.25)
+		);
+	}
+	95%,
+	100% {
+		transform: translate(calc(var(--tx) * var(--u)), calc(var(--ty) * var(--u)))
+			scale(0.45) rotate(-8deg);
+		opacity: 0;
+	}
+}
+@keyframes swap-shine {
+	0%,
+	44% {
+		transform: translateX(-120%);
+	}
+	54%,
+	100% {
+		transform: translateX(120%);
+	}
+}
+@keyframes swap-glow {
+	0%,
+	36% {
+		transform: scale(0.3) rotate(0deg);
+		opacity: 0;
+	}
+	44% {
+		transform: scale(1.05) rotate(30deg);
+		opacity: 1;
+	}
+	58% {
+		transform: scale(0.95) rotate(70deg);
+		opacity: 0.85;
+	}
+	64%,
+	100% {
+		transform: scale(0.6) rotate(90deg);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.swap__coin,
+	.swap-slot,
+	.swap-plaque,
+	.swap-coupon::after {
+		animation: none;
+	}
+	.swap__burst,
+	.swap__glow {
+		display: none;
+	}
+	.swap__coupon {
+		animation: none;
+		opacity: 1;
+		transform: translate(calc(var(--tx) * var(--u)), calc(var(--ty) * var(--u)))
+			scale(0.52) rotate(-8deg);
+	}
+}
+
+.signin__scene:has(.swap) {
+	display: grid;
+	place-items: center;
+	overflow-x: clip;
+	overflow-y: visible;
+	padding: var(--space-sm) var(--gutter);
+}
+@media (min-width: 900px) {
+	.signin__scene:has(.swap) {
+		padding: var(--space-lg) var(--space-2xl);
+	}
+}

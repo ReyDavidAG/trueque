@@ -1,7 +1,24 @@
 import { z } from 'zod'
 
-import { ART_IDS } from '@/constants/art/art_catalog'
-import type { CategoryInfo } from '@/types/product_type'
+import { ART_IDS } from '@/constants/art/artCatalog'
+import { SHAPE_IDS } from '@/constants/art/artShapes'
+import type { CategoryInfo } from '@/types/productType'
+import { decodeDesign, MAX_LAYERS } from '@/utils/artRecipe'
+
+const validArt = (v: string) => {
+	const layers = decodeDesign(v)
+	return (
+		layers.length > 0 &&
+		layers.length <= MAX_LAYERS &&
+		layers.every(l =>
+			l.kind === 'f'
+				? ART_IDS.includes(l.ref)
+				: l.kind === 's'
+					? SHAPE_IDS.includes(l.ref)
+					: l.ref.trim().length > 0
+		)
+	)
+}
 
 const whole = (msg: string) => z.string().trim().regex(/^\d+$/, msg)
 const money = z
@@ -46,13 +63,14 @@ export const productSchema = (categories: CategoryInfo[]) =>
 					'Hasta 8 renglones.'
 				),
 			kind: z.enum(['service', 'item']),
-			category: z.enum(['service', 'item', 'custodia']),
+			category: z.string().trim().min(1, 'Elige una categoría.'),
 			art: z
 				.string()
-				.refine(v => ART_IDS.includes(v), 'Elige una ilustración.'),
+				.max(900, 'El diseño es demasiado grande.')
+				.refine(validArt, 'Elige una ilustración.'),
 			stall: z.enum(['grana', 'anil', 'nopal', 'achiote', 'maiz', 'cacao']),
 			cost: money,
-			price: whole('Pon un precio en cacaos, sólo números enteros.'),
+			price: whole('Pon un precio en yemas, sólo números enteros.'),
 			stock: z.union([
 				z.literal(''),
 				whole('Existencias: un número entero o vacío.'),
@@ -73,7 +91,7 @@ export const productSchema = (categories: CategoryInfo[]) =>
 				ctx.addIssue({
 					code: 'custom',
 					path: ['price'],
-					message: `Debe quedar entre ${cat.priceMin} y ${cat.priceMax} cacaos.`,
+					message: `Debe quedar entre ${cat.priceMin} y ${cat.priceMax} yemas.`,
 				})
 			if (
 				v.availableFrom &&

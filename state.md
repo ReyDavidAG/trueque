@@ -1,14 +1,19 @@
 # Estado · El Trueque
 
-Última actualización: 2026-11-03
+Última actualización: 2026-12-05
 
 ## Dónde vamos
 
 - **Fase 1 · Web de demostración: publicada** en https://trueque-eosin.vercel.app.
 - **Fase 1.1 · Completar la tienda: publicada (v0.3.0).** Propuesta A1–A12 aprobada e implementada en `trueque.client`.
+- **Nuevo diseño · La tiendita: publicado (v0.4.0).** Perfil, monedas por empresa, regalos, avisos y acceso rápido con tres personas de ejemplo.
 - **Fase 1.2 · Integración con RH: planeada, sólo local.** No se publica hasta que haya autorización.
 
 ## Hecho
+
+- La tiendita (2026-11-30, sólo local, sin publicar): la app pasa de «La Despensa» a «La tiendita» en la interfaz, el título, los metadatos y el manifiesto. El huevo de la marca se cambia por una tiendita con toldo azul y blanco y puerta amarilla (`utils/shopMark.ts`): botón que se apachurra en la barra y en la entrada (`SquishShop`), favicon animado (`shopFrame`), `favicon.svg`, `icon.svg` y los PNG. «Despensa» como categoría o producto no cambia.
+- Mi perfil, Cómo gano y Avisos (2026-11-26, sólo local, sin publicar): «Mi perfil» (`/profile`) junta la tarjeta de la persona (rol, empresa, área, número, saldo, por vencer y cupones vigentes) con tres pestañas: Mis {moneda}, Cuándo vencen y Mis cupones; `/wallet` y `/coupons` redirigen ahí y el menú y la barra llevan a «Mi perfil». «Cómo gano» abre con «Para que sea parejo» (valor, vigencia, cómo se gana, en qué se usa y las cuatro reglas) y deja sólo «Para darte una idea»; ya no enlaza a Chispa. En la interfaz «chispa» pasó a «idea» (también las reglas del seed local, `seed.sql` y la migración `20261126000000_trueque_idea_labels`); el identificador `source = chispa` no cambia. Avisos rediseñados: ícono por tipo con su color, agrupados en Hoy y Antes, punto de no leído y se marcan como leídos al cerrar.
+- Monedas por empresa (2026-11-26, sólo local, sin publicar): 12 monedas dibujadas con la misma geometría que la yema (SVG y lienzo salen de la misma definición), nombre con género y plural en todos los textos, selector de vista previa en el menú de cuenta, 14 empresas del grupo con producto, lugar de canje y presupuesto, y personas de ejemplo por empresa en la pantalla de entrada.
 
 - Propuesta visual (`propuesta/`): mercado, detalle, trueque, Mi jícara, cupones, Cómo gano, paneles de empresa y RH, estados de carga, error y 404.
 - Base de datos (`supabase/`): esquema `trueque` con libro de cacaos FIFO, trueques, cupones, canjes, presupuestos, revisión de precios, RLS e integración con Chispa por triggers. Prueba PGlite: 32 reglas en verde.

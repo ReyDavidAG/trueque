@@ -1,0 +1,85 @@
+.coin {
+	--coin-rim: var(--color-coin-rim);
+	--coin-a: var(--color-maiz);
+	--coin-b: var(--color-maiz-2);
+	--coin-c: var(--color-grana);
+	--coin-d: var(--color-maiz);
+	--coin-e: var(--color-ink);
+	--coin-clara: var(--color-clara);
+}
+.coin path {
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.coin__rim {
+	fill: var(--coin-rim);
+}
+
+.coin[data-coin='dona'] {
+	--coin-rim: oklch(42% 0.08 50);
+	--coin-a: oklch(74% 0.12 68);
+	--coin-b: oklch(52% 0.11 52);
+	--coin-c: oklch(76% 0.14 355);
+	--coin-d: oklch(84% 0.16 92);
+	--coin-e: oklch(60% 0.14 245);
+}
+.coin[data-coin='herradura'] {
+	--coin-rim: oklch(40% 0.035 45);
+	--coin-a: oklch(64% 0.12 52);
+	--coin-b: oklch(44% 0.08 45);
+	--coin-e: oklch(30% 0.03 45);
+}
+.coin[data-coin='kilometro'] {
+	--coin-rim: oklch(33% 0.012 260);
+	--coin-a: oklch(89% 0.012 250);
+	--coin-d: oklch(30% 0.015 260);
+	--coin-e: oklch(58% 0.2 27);
+}
+.coin[data-coin='grano'] {
+	--coin-rim: oklch(45% 0.11 142);
+	--coin-a: oklch(84% 0.15 90);
+	--coin-b: oklch(64% 0.14 70);
+}
+.coin[data-coin='canasta'] {
+	--coin-rim: oklch(50% 0.19 25);
+	--coin-a: oklch(81% 0.11 82);
+	--coin-b: oklch(58% 0.1 62);
+	--coin-c: oklch(58% 0.21 27);
+	--coin-d: oklch(70% 0.14 58);
+	--coin-e: oklch(42% 0.16 25);
+}
+.coin[data-coin='molde'] {
+	--coin-rim: oklch(52% 0.11 205);
+	--coin-a: oklch(84% 0.08 200);
+	--coin-b: oklch(56% 0.11 206);
+	--coin-c: oklch(73% 0.1 203);
+	--coin-d: oklch(95% 0.03 85);
+	--coin-e: oklch(68% 0.08 62);
+}
+.coin[data-coin='viga'] {
+	--coin-rim: oklch(36% 0.015 250);
+	--coin-a: oklch(83% 0.16 90);
+	--coin-b: oklch(60% 0.14 72);
+	--coin-c: oklch(33% 0.02 250);
+}
+.coin[data-coin='huesito'] {
+	--coin-rim: oklch(58% 0.16 48);
+	--coin-a: oklch(96% 0.03 85);
+	--coin-b: oklch(70% 0.07 68);
+}
+.coin[data-coin='latido'] {
+	--coin-rim: oklch(50% 0.1 190);
+	--coin-a: oklch(60% 0.21 22);
+	--coin-b: oklch(44% 0.17 22);
+}
+.coin[data-coin='escudo'] {
+	--coin-rim: oklch(36% 0.11 262);
+	--coin-a: oklch(88% 0.012 250);
+	--coin-b: oklch(60% 0.025 250);
+	--coin-c: oklch(36% 0.12 262);
+}
+.coin[data-coin='angus'] {
+	--coin-rim: oklch(36% 0.03 30);
+	--coin-a: oklch(25% 0.02 40);
+	--coin-d: oklch(42% 0.025 40);
+}

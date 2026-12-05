@@ -1,0 +1,122 @@
+.menu {
+	max-height: var(--radix-popover-content-available-height, 80vh);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+.coin-pick {
+	margin: var(--space-xs) 0;
+	border-top: 1px solid var(--color-rule);
+	border-bottom: 1px solid var(--color-rule);
+}
+.coin-pick__head {
+	list-style: none;
+	cursor: var(--cur-pointer);
+}
+.coin-pick__head::-webkit-details-marker {
+	display: none;
+}
+.coin-pick__head .coin {
+	width: 26px;
+	height: 26px;
+}
+.coin-pick__now {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	line-height: 1.2;
+}
+.coin-pick__now small {
+	font-size: var(--text-xs);
+	font-weight: 600;
+	color: var(--color-muted);
+}
+.coin-pick__chev {
+	transition: transform var(--dur-base) var(--ease-out);
+}
+.coin-pick[open] .coin-pick__chev {
+	transform: rotate(180deg);
+}
+.coin-pick__body {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0 0 var(--space-sm);
+	border: 0;
+	min-width: 0;
+}
+.coin-pick__body input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.coin-pick__auto,
+.coin-pick__opt {
+	position: relative;
+	border: 1.5px solid var(--color-rule);
+	border-radius: var(--radius-sm);
+	background: var(--color-estraza);
+	cursor: var(--cur-pointer);
+}
+.coin-pick__auto:hover,
+.coin-pick__opt:hover {
+	border-color: var(--color-rule-strong);
+	background: var(--color-amate-2);
+}
+.coin-pick__auto:has(input:focus-visible),
+.coin-pick__opt:has(input:focus-visible) {
+	outline: 3px solid var(--color-focus);
+	outline-offset: 1px;
+}
+.coin-pick__auto.is-on,
+.coin-pick__opt.is-on {
+	border-color: var(--color-tinta);
+	background: var(--color-amate-2);
+	box-shadow: inset 0 0 0 1px var(--color-tinta);
+}
+.coin-pick__auto {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	min-height: 48px;
+	padding: 6px 10px;
+	font-weight: 700;
+	font-size: var(--text-sm);
+}
+.coin-pick__auto span {
+	display: grid;
+	line-height: 1.2;
+}
+.coin-pick__auto small {
+	font-size: var(--text-xs);
+	font-weight: 600;
+	color: var(--color-muted);
+}
+.coin-pick__auto .coin {
+	width: 28px;
+	height: 28px;
+}
+.coin-pick__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+}
+.coin-pick__opt {
+	display: grid;
+	justify-items: center;
+	gap: 2px;
+	min-height: 64px;
+	padding: 6px 2px;
+	font-size: var(--text-xs);
+	font-weight: 700;
+	text-align: center;
+}
+.coin-pick__opt .coin {
+	width: 30px;
+	height: 30px;
+}
+.coin-pick__opt span {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

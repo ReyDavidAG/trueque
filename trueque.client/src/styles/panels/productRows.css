@@ -1,0 +1,17 @@
+.panel-actions .btn .icon {
+	transition: transform 320ms var(--ease-out);
+}
+.panel-actions .btn:hover .icon,
+.panel-actions .btn:focus-visible .icon {
+	transform: scale(1.15);
+}
+.panel-actions__new:hover .icon,
+.panel-actions__new:focus-visible .icon {
+	transform: rotate(90deg) scale(1.15);
+}
+.prow-groups {
+	display: grid;
+	gap: var(--space-lg);
+	overflow-x: clip;
+	overflow-clip-margin: 12px;
+}
