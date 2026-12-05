@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.4.1 · 2026-12-05
+
+- La vista previa al compartir el enlace ya muestra La tiendita: imagen nueva con el puesto y el cupón, y título y descripción iguales a la portada.
+
 ## 0.4.0 · 2026-12-05
 
 Nuevo diseño: La tiendita.
