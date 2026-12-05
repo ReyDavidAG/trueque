@@ -391,6 +391,11 @@
 	color: var(--color-ink);
 	cursor: var(--cur-pointer);
 }
+.demo-users--quick {
+	display: grid;
+	gap: var(--space-xs);
+	padding: var(--space-sm);
+}
 .demo-users__btn .num {
 	font-size: var(--text-xs);
 	color: var(--color-muted);

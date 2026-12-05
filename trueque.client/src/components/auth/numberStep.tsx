@@ -2,6 +2,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { DemoUsers } from '@/components/auth/demoUsers'
+import { QuickUsers } from '@/components/auth/quickUsers'
 import { Icon } from '@/components/ui/icon'
 import {
 	type EmployeeNumberForm,
@@ -102,8 +103,10 @@ export function NumberStep({ defaultValue, serverError, onSubmit }: Props) {
 					</span>
 				)}
 			</p>
-			{LOCAL_DATA && (
+			{LOCAL_DATA ? (
 				<DemoUsers disabled={isSubmitting} onPick={n => void onSubmit(n)} />
+			) : (
+				<QuickUsers disabled={isSubmitting} onPick={n => void onSubmit(n)} />
 			)}
 		</form>
 	)
