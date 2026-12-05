@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.4.0 · 2026-12-05
+
+Nuevo diseño: La tiendita.
+
+- La app se llama La tiendita, con su logo, ilustraciones del puesto y temas claro y oscuro.
+- Cada empresa tiene su moneda, con vista previa desde el menú de cuenta.
+- Mi perfil junta saldo, cuándo vencen y mis cupones en pestañas; Mis cupones y la cartera llevan ahí.
+- Regalos de monedas con aprobación, fondo y entrega.
+- Avisos agrupados por día, con ícono por tipo y punto de no leído.
+- «Chispa» pasa a «idea» en la interfaz y en las reglas.
+- Entrar rápido con tres personas de ejemplo: colaborador, encargado y RH.
+
 ## 0.3.1 · 2026-11-03
 
 - El precio sugerido ya no sale del rango de la categoría: si el costo da más del máximo (o menos del mínimo) sugiere el tope y lo explica. El aviso de fuera de rango dice que hay que corregirlo para mandarlo.

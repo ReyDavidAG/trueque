@@ -1,11 +1,12 @@
 # Estado · El Trueque
 
-Última actualización: 2026-11-03
+Última actualización: 2026-12-05
 
 ## Dónde vamos
 
 - **Fase 1 · Web de demostración: publicada** en https://trueque-eosin.vercel.app.
 - **Fase 1.1 · Completar la tienda: publicada (v0.3.0).** Propuesta A1–A12 aprobada e implementada en `trueque.client`.
+- **Nuevo diseño · La tiendita: publicado (v0.4.0).** Perfil, monedas por empresa, regalos, avisos y acceso rápido con tres personas de ejemplo.
 - **Fase 1.2 · Integración con RH: planeada, sólo local.** No se publica hasta que haya autorización.
 
 ## Hecho
